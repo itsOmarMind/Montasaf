@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<title>Add University</title>
+	<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+	<h1>Add University</h1>
+	<p><a th:href="@{/universities}">Back to universities</a></p>
+
+	<form th:action="@{/universities}" th:object="${universityForm}" method="post">
+		<div class="field">
+			<label for="name">Name</label>
+			<input type="text" th:field="*{name}" required>
+			<span class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+		</div>
+
+		<div class="field">
+			<label for="city">City (optional)</label>
+			<input type="text" th:field="*{city}">
+			<span class="error" th:if="${#fields.hasErrors('city')}" th:errors="*{city}"></span>
+		</div>
+
+		<button type="submit">Save</button>
+	</form>
+</body>
+</html>

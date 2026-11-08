@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<title>Students</title>
+	<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+	<h1>Students</h1>
+	<p><a th:href="@{/students/new}">Add a student</a></p>
+
+	<p class="notice" th:if="${#lists.isEmpty(students)}">No students have been added yet.</p>
+
+	<table th:unless="${#lists.isEmpty(students)}">
+		<thead>
+			<tr>
+				<th>ID</th>
+				<th>Full Name</th>
+				<th>University</th>
+				<th>Major</th>
+				<th>Student Number</th>
+				<th>National ID</th>
+				<th>Email</th>
+				<th>Phone</th>
+				<th>GPA</th>
+				<th>Created</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr th:each="student : ${students}">
+				<td th:text="${student.studentId}"></td>
+				<td th:text="${student.fullName}"></td>
+				<td th:text="${student.university.name}"></td>
+				<td th:text="${student.major.name}"></td>
+				<td th:text="${student.universityStudentNumber}"></td>
+				<td th:text="${student.nationalId}"></td>
+				<td th:text="${student.email}"></td>
+				<td th:text="${student.phone}"></td>
+				<td th:text="${student.gpa}"></td>
+				<td th:text="${#temporals.format(student.createdAt, 'yyyy-MM-dd HH:mm')}"></td>
+			</tr>
+		</tbody>
+	</table>
+</body>
+</html>

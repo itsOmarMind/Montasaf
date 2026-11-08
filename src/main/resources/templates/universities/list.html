@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<title>Universities</title>
+	<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+	<h1>Universities</h1>
+	<p><a th:href="@{/universities/new}">Add a university</a></p>
+
+	<p class="notice" th:if="${#lists.isEmpty(universities)}">No universities have been added yet.</p>
+
+	<table th:unless="${#lists.isEmpty(universities)}">
+		<thead>
+			<tr>
+				<th>ID</th>
+				<th>Name</th>
+				<th>City</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr th:each="university : ${universities}">
+				<td th:text="${university.universityId}"></td>
+				<td th:text="${university.name}"></td>
+				<td th:text="${university.city}"></td>
+			</tr>
+		</tbody>
+	</table>
+</body>
+</html>

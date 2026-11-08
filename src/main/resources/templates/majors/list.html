@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<title>Majors</title>
+	<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+	<h1>Majors</h1>
+	<p><a th:href="@{/majors/new}">Add a major</a></p>
+
+	<p class="notice" th:if="${#lists.isEmpty(majors)}">No majors have been added yet.</p>
+
+	<table th:unless="${#lists.isEmpty(majors)}">
+		<thead>
+			<tr>
+				<th>ID</th>
+				<th>Name</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr th:each="major : ${majors}">
+				<td th:text="${major.majorId}"></td>
+				<td th:text="${major.name}"></td>
+			</tr>
+		</tbody>
+	</table>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<title>Add Major</title>
+	<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+	<h1>Add Major</h1>
+	<p><a th:href="@{/majors}">Back to majors</a></p>
+
+	<form th:action="@{/majors}" th:object="${majorForm}" method="post">
+		<div class="field">
+			<label for="name">Name</label>
+			<input type="text" th:field="*{name}" required>
+			<span class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+		</div>
+
+		<button type="submit">Save</button>
+	</form>
+</body>
+</html>
