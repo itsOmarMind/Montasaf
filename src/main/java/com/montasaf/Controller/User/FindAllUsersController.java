@@ -1,6 +1,6 @@
-package com.montasaf.Controller.Admin;
+package com.montasaf.Controller.User;
 
-import com.montasaf.Service.Admin.FindAllAdminsService;
+import com.montasaf.Service.User.FindAllUsersService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -8,16 +8,16 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
-@RequestMapping("/admins")
+@RequestMapping("/users")
 @RequiredArgsConstructor
-public class FindAllAdminsController {
+public class FindAllUsersController {
 
-	private final FindAllAdminsService findAllAdminsService;
+	private final FindAllUsersService findAllUsersService;
 
 	@GetMapping
 	public String list(Model model) {
-		model.addAttribute("admins", findAllAdminsService.findAll());
-		return "admins/list";
+		model.addAttribute("users", findAllUsersService.findAll());
+		return "users/list";
 	}
 
 }

@@ -37,7 +37,7 @@
 					</thead>
 					<tbody>
 						<tr th:each="studentApplication : ${applications}">
-							<td th:text="${studentApplication.student.fullName}"></td>
+							<td th:text="${studentApplication.student.user.fullName}"></td>
 							<td th:text="${studentApplication.student.university.name}"></td>
 							<td class="cell-break" th:text="${studentApplication.opportunityMajor.opportunity.title}"></td>
 							<td th:text="${studentApplication.opportunityMajor.major.name}"></td>

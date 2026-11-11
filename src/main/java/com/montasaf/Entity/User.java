@@ -1,6 +1,6 @@
 package com.montasaf.Entity;
 
-import com.montasaf.Enums.AdminRole;
+import com.montasaf.Enums.UserRole;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -21,22 +21,17 @@ import lombok.Setter;
 import lombok.ToString;
 
 @Entity
-@Table(name = "admins")
+@Table(name = "users")
 @Getter
 @Setter
 @NoArgsConstructor
 @ToString
-public class Admin {
+public class User {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	@Column(name = "admin_id")
-	private Integer adminId;
-
-	@ManyToOne(fetch = FetchType.LAZY)
-	@JoinColumn(name = "department_id")
-	@ToString.Exclude
-	private Department department;
+	@Column(name = "user_id")
+	private Integer userId;
 
 	@Column(name = "full_name", nullable = false)
 	private String fullName;
@@ -50,7 +45,13 @@ public class Admin {
 
 	@Enumerated(EnumType.STRING)
 	@Column(name = "role", nullable = false)
-	private AdminRole role;
+	private UserRole role = UserRole.USER;
+
+	// Required for DEPARTMENT_ADMIN. Empty for USER and SUPER_ADMIN.
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "department_id")
+	@ToString.Exclude
+	private Department department;
 
 	@Column(name = "created_at", nullable = false, updatable = false)
 	@Setter(AccessLevel.NONE)

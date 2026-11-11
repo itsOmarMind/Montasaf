@@ -917,6 +917,7 @@ tbody tr:hover {
 	color: var(--accent-dark);
 }
 
+.badge-user,
 .badge-draft {
 	background: var(--neutral-tint);
 	color: var(--text);

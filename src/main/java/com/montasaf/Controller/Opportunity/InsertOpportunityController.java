@@ -2,9 +2,9 @@ package com.montasaf.Controller.Opportunity;
 
 import com.montasaf.Dto.Opportunity.OpportunityForm;
 import com.montasaf.Service.StudentFormException;
-import com.montasaf.Service.Admin.FindAllAdminsService;
 import com.montasaf.Service.Department.FindAllDepartmentsService;
 import com.montasaf.Service.Opportunity.InsertOpportunityService;
+import com.montasaf.Service.User.FindOpportunityCreatorsService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
@@ -23,7 +23,7 @@ public class InsertOpportunityController {
 
 	private final InsertOpportunityService insertOpportunityService;
 	private final FindAllDepartmentsService findAllDepartmentsService;
-	private final FindAllAdminsService findAllAdminsService;
+	private final FindOpportunityCreatorsService findOpportunityCreatorsService;
 
 	@GetMapping("/new")
 	public String newForm(Model model) {
@@ -58,7 +58,7 @@ public class InsertOpportunityController {
 
 	private void addDropdownOptions(Model model) {
 		model.addAttribute("departments", findAllDepartmentsService.findAll());
-		model.addAttribute("admins", findAllAdminsService.findAll());
+		model.addAttribute("admins", findOpportunityCreatorsService.findAll());
 	}
 
 }

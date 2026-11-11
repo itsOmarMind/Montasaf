@@ -1,16 +1,15 @@
-package com.montasaf.Dto.Admin;
+package com.montasaf.Dto.User;
 
-import com.montasaf.Enums.AdminRole;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
 
+// There is no role field: every new user is created as USER.
 @Getter
 @Setter
-public class AdminForm {
+public class UserForm {
 
 	@NotBlank(message = "Full name is required.")
 	@Size(max = 255, message = "Full name must be at most 255 characters.")
@@ -23,10 +22,5 @@ public class AdminForm {
 
 	@NotBlank(message = "Password is required.")
 	private String password;
-
-	@NotNull(message = "Please select a role.")
-	private AdminRole role;
-
-	private Integer departmentId;
 
 }

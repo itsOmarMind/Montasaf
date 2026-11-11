@@ -27,7 +27,7 @@
 				No departments exist yet. <a th:href="@{/departments/new}">Add a department</a> first.
 			</p>
 			<p class="notice" th:if="${#lists.isEmpty(admins)}">
-				No admins exist yet. <a th:href="@{/admins/new}">Add an admin</a> first.
+				No department admins or super admins exist yet. Only they can create opportunities.
 			</p>
 
 			<div class="card">
@@ -48,7 +48,7 @@
 						<label for="createdByAdminId">Created by</label>
 						<select id="createdByAdminId" name="createdByAdminId" required>
 							<option value="">-- Select an admin --</option>
-							<option th:each="admin : ${admins}" th:value="${admin.adminId}" th:text="|${admin.fullName} (${admin.email})|" th:selected="${admin.adminId == createdByAdminId}"></option>
+							<option th:each="admin : ${admins}" th:value="${admin.userId}" th:text="|${admin.fullName} (${admin.email}, ${admin.role})|" th:selected="${admin.userId == createdByAdminId}"></option>
 						</select>
 					</div>
 

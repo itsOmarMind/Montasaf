@@ -42,7 +42,7 @@ public class Opportunity {
 	@ManyToOne(fetch = FetchType.LAZY, optional = false)
 	@JoinColumn(name = "created_by", nullable = false)
 	@ToString.Exclude
-	private Admin createdBy;
+	private User createdBy;
 
 	@Column(name = "title", nullable = false)
 	private String title;

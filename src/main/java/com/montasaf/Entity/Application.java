@@ -56,7 +56,7 @@ public class Application {
 	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "reviewed_by")
 	@ToString.Exclude
-	private Admin reviewedBy;
+	private User reviewedBy;
 
 	@Column(name = "reviewed_at")
 	private LocalDateTime reviewedAt;

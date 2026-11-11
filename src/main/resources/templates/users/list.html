@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Users | Montasaf</title>
+	<link rel="stylesheet" th:href="@{/css/app.css(v=20261113)}">
+</head>
+<body>
+	<th:block th:replace="~{fragments/layout :: header('users')}"></th:block>
+
+	<main id="main" class="page">
+		<div class="container">
+			<header class="page-header">
+				<div class="page-heading">
+					<h1>Users</h1>
+					<p class="page-lead">Everyone with an account: users, department admins, and super admins.</p>
+				</div>
+				<a class="button button-primary" th:href="@{/users/new}">Add a user</a>
+			</header>
+
+			<p class="notice notice-empty" th:if="${#lists.isEmpty(users)}">No users have been added yet.</p>
+
+			<div class="table-scroll" tabindex="0" role="region" aria-label="Users" th:unless="${#lists.isEmpty(users)}">
+				<table class="table-medium">
+					<thead>
+						<tr>
+							<th>Full Name</th>
+							<th>Email</th>
+							<th>Role</th>
+							<th>Department</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="user : ${users}">
+							<td th:text="${user.fullName}"></td>
+							<td class="cell-break" th:text="${user.email}"></td>
+							<td><span class="badge" th:classappend="${user.role.name() == 'SUPER_ADMIN' ? 'badge-super' : (user.role.name() == 'DEPARTMENT_ADMIN' ? 'badge-department' : 'badge-user')}" th:text="${user.role}"></span></td>
+							<td th:text="${user.department != null ? user.department.name : 'None'}"></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</main>
+
+	<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

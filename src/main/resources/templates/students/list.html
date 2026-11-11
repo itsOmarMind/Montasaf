@@ -40,12 +40,12 @@
 					<tbody>
 						<tr th:each="student : ${students}">
 							<td th:text="${student.studentId}"></td>
-							<td th:text="${student.fullName}"></td>
+							<td th:text="${student.user.fullName}"></td>
 							<td th:text="${student.university.name}"></td>
 							<td th:text="${student.major.name}"></td>
 							<td class="cell-break" th:text="${student.universityStudentNumber}"></td>
 							<td class="cell-break" th:text="${student.nationalId}"></td>
-							<td class="cell-break" th:text="${student.email}"></td>
+							<td class="cell-break" th:text="${student.user.email}"></td>
 							<td th:text="${student.phone}"></td>
 							<td th:text="${student.gpa}"></td>
 							<td class="cell-nowrap" th:text="${#temporals.format(student.createdAt, 'yyyy-MM-dd HH:mm')}"></td>

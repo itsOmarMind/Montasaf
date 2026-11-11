@@ -39,7 +39,7 @@
 						<label for="studentId">Student</label>
 						<select th:field="*{studentId}" required>
 							<option value="">-- Select a student --</option>
-							<option th:each="student : ${students}" th:value="${student.studentId}" th:text="|${student.fullName} (${student.major.name})|"></option>
+							<option th:each="student : ${students}" th:value="${student.studentId}" th:text="|${student.user.fullName} (${student.major.name})|"></option>
 						</select>
 						<span class="error" th:each="error : ${#fields.detailedErrors('studentId')}" th:text="${error.code == 'typeMismatch' ? 'Please select a valid student.' : error.message}"></span>
 					</div>
