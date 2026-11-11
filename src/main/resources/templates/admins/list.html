@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Admins | Montasaf</title>
+	<link rel="stylesheet" th:href="@{/css/app.css(v=20261111)}">
+</head>
+<body>
+	<th:block th:replace="~{fragments/layout :: header('admins')}"></th:block>
+
+	<main id="main" class="page">
+		<div class="container">
+			<header class="page-header">
+				<div class="page-heading">
+					<h1>Admins</h1>
+					<p class="page-lead">Super admins and department admins who manage the platform.</p>
+				</div>
+				<a class="button button-primary" th:href="@{/admins/new}">Add an admin</a>
+			</header>
+
+			<p class="notice notice-empty" th:if="${#lists.isEmpty(admins)}">No admins have been added yet.</p>
+
+			<div class="table-scroll" tabindex="0" role="region" aria-label="Admins" th:unless="${#lists.isEmpty(admins)}">
+				<table class="table-medium" th:unless="${#lists.isEmpty(admins)}">
+					<thead>
+						<tr>
+							<th>Full Name</th>
+							<th>Email</th>
+							<th>Role</th>
+							<th>Department</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="admin : ${admins}">
+							<td th:text="${admin.fullName}"></td>
+							<td class="cell-break" th:text="${admin.email}"></td>
+							<td><span class="badge" th:classappend="${admin.role.name() == 'SUPER_ADMIN' ? 'badge-super' : 'badge-department'}" th:text="${admin.role}"></span></td>
+							<td th:text="${admin.department != null ? admin.department.name : 'None'}"></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</main>
+
+	<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

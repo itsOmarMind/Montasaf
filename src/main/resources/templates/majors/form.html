@@ -2,21 +2,44 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
 	<meta charset="UTF-8">
-	<title>Add Major</title>
-	<link rel="stylesheet" th:href="@{/css/style.css}">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Add Major | Montasaf</title>
+	<link rel="stylesheet" th:href="@{/css/app.css(v=20261111)}">
 </head>
 <body>
-	<h1>Add Major</h1>
-	<p><a th:href="@{/majors}">Back to majors</a></p>
+	<th:block th:replace="~{fragments/layout :: header('majors')}"></th:block>
 
-	<form th:action="@{/majors}" th:object="${majorForm}" method="post">
-		<div class="field">
-			<label for="name">Name</label>
-			<input type="text" th:field="*{name}" required>
-			<span class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+	<main id="main" class="page">
+		<div class="container container-narrow">
+			<header class="page-header">
+				<div class="page-heading">
+					<nav class="breadcrumb" aria-label="Breadcrumb">
+						<ol>
+							<li><a th:href="@{/majors}">Majors</a></li>
+							<li aria-current="page">Add Major</li>
+						</ol>
+					</nav>
+					<h1>Add Major</h1>
+				</div>
+			</header>
+
+			<div class="card">
+				<form th:action="@{/majors}" th:object="${majorForm}" method="post">
+					<div class="field">
+						<label for="name">Name</label>
+						<input type="text" th:field="*{name}" required>
+						<span class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+					</div>
+
+					<div class="actions form-actions">
+						<button class="button button-primary" type="submit">Save</button>
+						<a class="button button-secondary" th:href="@{/majors}">Back to majors</a>
+					</div>
+				</form>
+			</div>
 		</div>
+	</main>
 
-		<button type="submit">Save</button>
-	</form>
+	<footer th:replace="~{fragments/layout :: footer}"></footer>
 </body>
 </html>

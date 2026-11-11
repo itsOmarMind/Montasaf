@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Add Admin | Montasaf</title>
+	<link rel="stylesheet" th:href="@{/css/app.css(v=20261111)}">
+</head>
+<body>
+	<th:block th:replace="~{fragments/layout :: header('admins')}"></th:block>
+
+	<main id="main" class="page">
+		<div class="container container-narrow">
+			<header class="page-header">
+				<div class="page-heading">
+					<nav class="breadcrumb" aria-label="Breadcrumb">
+						<ol>
+							<li><a th:href="@{/admins}">Admins</a></li>
+							<li aria-current="page">Add Admin</li>
+						</ol>
+					</nav>
+					<h1>Add Admin</h1>
+				</div>
+			</header>
+
+			<p class="notice" th:if="${#lists.isEmpty(departments)}">
+				No departments exist yet. <a th:href="@{/departments/new}">Add a department</a> before adding a DEPARTMENT_ADMIN.
+			</p>
+
+			<div class="card">
+				<form th:action="@{/admins}" th:object="${adminForm}" method="post">
+					<p class="error form-error" th:each="error : ${#fields.globalErrors()}" th:text="${error}"></p>
+
+					<div class="field">
+						<label for="fullName">Full Name</label>
+						<input type="text" th:field="*{fullName}" required>
+						<span class="error" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></span>
+					</div>
+
+					<div class="field">
+						<label for="email">Email</label>
+						<input type="email" th:field="*{email}" required>
+						<span class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+					</div>
+
+					<div class="field">
+						<label for="password">Password</label>
+						<input type="password" th:field="*{password}" autocomplete="new-password" required>
+						<span class="error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></span>
+					</div>
+
+					<div class="field">
+						<label for="role">Role</label>
+						<select th:field="*{role}" required>
+							<option value="">-- Select a role --</option>
+							<option th:each="role : ${roles}" th:value="${role}" th:text="${role}"></option>
+						</select>
+						<span class="error" th:if="${#fields.hasErrors('role')}">Please select a valid role.</span>
+					</div>
+
+					<div class="field">
+						<label for="departmentId">Department</label>
+						<select th:field="*{departmentId}">
+							<option value="">-- Select a department --</option>
+							<option th:each="department : ${departments}" th:value="${department.departmentId}" th:text="${department.name}"></option>
+						</select>
+						<p class="hint">Required for DEPARTMENT_ADMIN. Not used for SUPER_ADMIN.</p>
+						<span class="error" th:each="error : ${#fields.detailedErrors('departmentId')}" th:text="${error.code == 'typeMismatch' ? 'Please select a valid department.' : error.message}"></span>
+					</div>
+
+					<div class="actions form-actions">
+						<button class="button button-primary" type="submit">Save</button>
+						<a class="button button-secondary" th:href="@{/admins}">Back to admins</a>
+					</div>
+				</form>
+			</div>
+		</div>
+	</main>
+
+	<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

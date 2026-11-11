@@ -1,4 +1,4 @@
-package com.montasaf.entity;
+package com.montasaf.Entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

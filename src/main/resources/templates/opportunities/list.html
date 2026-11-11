@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Opportunities | Montasaf</title>
+	<link rel="stylesheet" th:href="@{/css/app.css(v=20261111)}">
+</head>
+<body>
+	<th:block th:replace="~{fragments/layout :: header('opportunities')}"></th:block>
+
+	<main id="main" class="page">
+		<div class="container">
+			<header class="page-header">
+				<div class="page-heading">
+					<h1>Opportunities</h1>
+					<p class="page-lead">Internship opportunities offered by municipality departments.</p>
+				</div>
+				<a class="button button-primary" th:href="@{/opportunities/new}">Add an opportunity</a>
+			</header>
+
+			<p class="notice notice-empty" th:if="${#lists.isEmpty(opportunities)}">No opportunities have been added yet.</p>
+
+			<div class="table-scroll" tabindex="0" role="region" aria-label="Opportunities" th:unless="${#lists.isEmpty(opportunities)}">
+				<table class="table-wide" th:unless="${#lists.isEmpty(opportunities)}">
+					<thead>
+						<tr>
+							<th>Title</th>
+							<th>Department</th>
+							<th>Created By</th>
+							<th>Location</th>
+							<th>Duration (weeks)</th>
+							<th>Start Date</th>
+							<th>Application Deadline</th>
+							<th>Status</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="opportunity : ${opportunities}">
+							<td class="cell-break" th:text="${opportunity.title}"></td>
+							<td th:text="${opportunity.department.name}"></td>
+							<td th:text="${opportunity.createdBy.fullName}"></td>
+							<td th:text="${opportunity.location}"></td>
+							<td th:text="${opportunity.durationWeeks}"></td>
+							<td class="cell-nowrap" th:text="${#temporals.format(opportunity.startDate, 'yyyy-MM-dd')}"></td>
+							<td class="cell-nowrap" th:text="${#temporals.format(opportunity.applicationDeadline, 'yyyy-MM-dd')}"></td>
+							<td><span class="badge" th:classappend="${'badge-' + #strings.toLowerCase(opportunity.status)}" th:text="${opportunity.status}"></span></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</main>
+
+	<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Applications | Montasaf</title>
+	<link rel="stylesheet" th:href="@{/css/app.css(v=20261112)}">
+</head>
+<body>
+	<th:block th:replace="~{fragments/layout :: header('applications')}"></th:block>
+
+	<main id="main" class="page">
+		<div class="container">
+			<header class="page-header">
+				<div class="page-heading">
+					<h1>Applications</h1>
+					<p class="page-lead">Student applications for opportunity seats, newest first.</p>
+				</div>
+				<a class="button button-primary" th:href="@{/applications/new}">Add an application</a>
+			</header>
+
+			<p class="notice notice-empty" th:if="${#lists.isEmpty(applications)}">No applications have been submitted yet.</p>
+
+			<!--/* "application" is a reserved Thymeleaf variable, so each row is named studentApplication. */-->
+			<div class="table-scroll" tabindex="0" role="region" aria-label="Applications" th:unless="${#lists.isEmpty(applications)}">
+				<table class="table-wide">
+					<thead>
+						<tr>
+							<th>Student</th>
+							<th>University</th>
+							<th>Opportunity</th>
+							<th>Major</th>
+							<th>Status</th>
+							<th>Applied At</th>
+							<th>Reviewed By</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="studentApplication : ${applications}">
+							<td th:text="${studentApplication.student.fullName}"></td>
+							<td th:text="${studentApplication.student.university.name}"></td>
+							<td class="cell-break" th:text="${studentApplication.opportunityMajor.opportunity.title}"></td>
+							<td th:text="${studentApplication.opportunityMajor.major.name}"></td>
+							<td><span class="badge" th:classappend="${'badge-' + #strings.toLowerCase(studentApplication.status)}" th:text="${studentApplication.status}"></span></td>
+							<td class="cell-nowrap" th:text="${#temporals.format(studentApplication.appliedAt, 'yyyy-MM-dd HH:mm')}"></td>
+							<td th:if="${studentApplication.reviewedBy != null}" th:text="${studentApplication.reviewedBy.fullName}"></td>
+							<td class="cell-muted" th:unless="${studentApplication.reviewedBy != null}">Not reviewed</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</main>
+
+	<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

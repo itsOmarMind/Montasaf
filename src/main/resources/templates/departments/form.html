@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Add Department | Montasaf</title>
+	<link rel="stylesheet" th:href="@{/css/app.css(v=20261111)}">
+</head>
+<body>
+	<th:block th:replace="~{fragments/layout :: header('departments')}"></th:block>
+
+	<main id="main" class="page">
+		<div class="container container-narrow">
+			<header class="page-header">
+				<div class="page-heading">
+					<nav class="breadcrumb" aria-label="Breadcrumb">
+						<ol>
+							<li><a th:href="@{/departments}">Departments</a></li>
+							<li aria-current="page">Add Department</li>
+						</ol>
+					</nav>
+					<h1>Add Department</h1>
+				</div>
+			</header>
+
+			<div class="card">
+				<form th:action="@{/departments}" th:object="${departmentForm}" method="post">
+					<p class="error form-error" th:each="error : ${#fields.globalErrors()}" th:text="${error}"></p>
+
+					<div class="field">
+						<label for="name">Name</label>
+						<input type="text" th:field="*{name}" required>
+						<span class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+					</div>
+
+					<div class="field">
+						<label for="description">Description (optional)</label>
+						<textarea th:field="*{description}" rows="4" cols="45"></textarea>
+						<span class="error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></span>
+					</div>
+
+					<div class="actions form-actions">
+						<button class="button button-primary" type="submit">Save</button>
+						<a class="button button-secondary" th:href="@{/departments}">Back to departments</a>
+					</div>
+				</form>
+			</div>
+		</div>
+	</main>
+
+	<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

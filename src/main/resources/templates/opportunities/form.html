@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Add Opportunity | Montasaf</title>
+	<link rel="stylesheet" th:href="@{/css/app.css(v=20261111)}">
+</head>
+<body>
+	<th:block th:replace="~{fragments/layout :: header('opportunities')}"></th:block>
+
+	<main id="main" class="page">
+		<div class="container container-narrow">
+			<header class="page-header">
+				<div class="page-heading">
+					<nav class="breadcrumb" aria-label="Breadcrumb">
+						<ol>
+							<li><a th:href="@{/opportunities}">Opportunities</a></li>
+							<li aria-current="page">Add Opportunity</li>
+						</ol>
+					</nav>
+					<h1>Add Opportunity</h1>
+				</div>
+			</header>
+
+			<p class="notice" th:if="${#lists.isEmpty(departments)}">
+				No departments exist yet. <a th:href="@{/departments/new}">Add a department</a> first.
+			</p>
+			<p class="notice" th:if="${#lists.isEmpty(admins)}">
+				No admins exist yet. <a th:href="@{/admins/new}">Add an admin</a> first.
+			</p>
+
+			<div class="card">
+				<form th:action="@{/opportunities}" th:object="${opportunityForm}" method="post">
+					<p class="error form-error" th:each="error : ${#fields.globalErrors()}" th:text="${error}"></p>
+
+					<div class="field">
+						<label for="departmentId">Department</label>
+						<select th:field="*{departmentId}" required>
+							<option value="">-- Select a department --</option>
+							<option th:each="department : ${departments}" th:value="${department.departmentId}" th:text="${department.name}"></option>
+						</select>
+						<span class="error" th:each="error : ${#fields.detailedErrors('departmentId')}" th:text="${error.code == 'typeMismatch' ? 'Please select a valid department.' : error.message}"></span>
+					</div>
+
+					<!--/* TODO: Replace this temporary dropdown with the logged-in admin once login exists. */-->
+					<div class="field">
+						<label for="createdByAdminId">Created by</label>
+						<select id="createdByAdminId" name="createdByAdminId" required>
+							<option value="">-- Select an admin --</option>
+							<option th:each="admin : ${admins}" th:value="${admin.adminId}" th:text="|${admin.fullName} (${admin.email})|" th:selected="${admin.adminId == createdByAdminId}"></option>
+						</select>
+					</div>
+
+					<div class="field">
+						<label for="title">Title</label>
+						<input type="text" th:field="*{title}" required>
+						<span class="error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></span>
+					</div>
+
+					<div class="field">
+						<label for="description">Description</label>
+						<textarea th:field="*{description}" rows="4" cols="45" required></textarea>
+						<span class="error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></span>
+					</div>
+
+					<div class="field">
+						<label for="requirements">Requirements (optional)</label>
+						<textarea th:field="*{requirements}" rows="4" cols="45"></textarea>
+						<span class="error" th:if="${#fields.hasErrors('requirements')}" th:errors="*{requirements}"></span>
+					</div>
+
+					<div class="field">
+						<label for="location">Location</label>
+						<input type="text" th:field="*{location}" required>
+						<span class="error" th:if="${#fields.hasErrors('location')}" th:errors="*{location}"></span>
+					</div>
+
+					<div class="field">
+						<label for="durationWeeks">Duration (weeks)</label>
+						<input type="number" th:field="*{durationWeeks}" min="1" step="1" required>
+						<span class="error" th:if="${#fields.hasErrors('durationWeeks')}">Duration must be a whole number of at least 1 week.</span>
+					</div>
+
+					<div class="field">
+						<label for="startDate">Start Date</label>
+						<input type="date" th:field="*{startDate}" required>
+						<span class="error" th:if="${#fields.hasErrors('startDate')}">Please enter a valid start date.</span>
+					</div>
+
+					<div class="field">
+						<label for="applicationDeadline">Application Deadline</label>
+						<input type="date" th:field="*{applicationDeadline}" required>
+						<span class="error" th:each="error : ${#fields.detailedErrors('applicationDeadline')}" th:text="${error.code == 'typeMismatch' ? 'Please enter a valid application deadline.' : error.message}"></span>
+					</div>
+
+					<div class="actions form-actions">
+						<button class="button button-primary" type="submit" th:disabled="${#lists.isEmpty(departments) or #lists.isEmpty(admins)}">Save</button>
+						<a class="button button-secondary" th:href="@{/opportunities}">Back to opportunities</a>
+					</div>
+				</form>
+			</div>
+		</div>
+	</main>
+
+	<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

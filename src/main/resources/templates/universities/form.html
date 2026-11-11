@@ -2,27 +2,50 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
 	<meta charset="UTF-8">
-	<title>Add University</title>
-	<link rel="stylesheet" th:href="@{/css/style.css}">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Add University | Montasaf</title>
+	<link rel="stylesheet" th:href="@{/css/app.css(v=20261111)}">
 </head>
 <body>
-	<h1>Add University</h1>
-	<p><a th:href="@{/universities}">Back to universities</a></p>
+	<th:block th:replace="~{fragments/layout :: header('universities')}"></th:block>
 
-	<form th:action="@{/universities}" th:object="${universityForm}" method="post">
-		<div class="field">
-			<label for="name">Name</label>
-			<input type="text" th:field="*{name}" required>
-			<span class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+	<main id="main" class="page">
+		<div class="container container-narrow">
+			<header class="page-header">
+				<div class="page-heading">
+					<nav class="breadcrumb" aria-label="Breadcrumb">
+						<ol>
+							<li><a th:href="@{/universities}">Universities</a></li>
+							<li aria-current="page">Add University</li>
+						</ol>
+					</nav>
+					<h1>Add University</h1>
+				</div>
+			</header>
+
+			<div class="card">
+				<form th:action="@{/universities}" th:object="${universityForm}" method="post">
+					<div class="field">
+						<label for="name">Name</label>
+						<input type="text" th:field="*{name}" required>
+						<span class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+					</div>
+
+					<div class="field">
+						<label for="city">City (optional)</label>
+						<input type="text" th:field="*{city}">
+						<span class="error" th:if="${#fields.hasErrors('city')}" th:errors="*{city}"></span>
+					</div>
+
+					<div class="actions form-actions">
+						<button class="button button-primary" type="submit">Save</button>
+						<a class="button button-secondary" th:href="@{/universities}">Back to universities</a>
+					</div>
+				</form>
+			</div>
 		</div>
+	</main>
 
-		<div class="field">
-			<label for="city">City (optional)</label>
-			<input type="text" th:field="*{city}">
-			<span class="error" th:if="${#fields.hasErrors('city')}" th:errors="*{city}"></span>
-		</div>
-
-		<button type="submit">Save</button>
-	</form>
+	<footer th:replace="~{fragments/layout :: footer}"></footer>
 </body>
 </html>

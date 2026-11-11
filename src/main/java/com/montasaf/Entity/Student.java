@@ -34,11 +34,11 @@ public class Student {
 	@ManyToOne(fetch = FetchType.LAZY, optional = false)
 	@JoinColumn(name = "university_id", nullable = false)
 	@ToString.Exclude
-	private com.montasaf.entity.University university;
+	private University university;
 
 	@ManyToOne(fetch = FetchType.LAZY, optional = false)
 	@JoinColumn(name = "major_id", nullable = false)
-	private com.montasaf.entity.Major major;
+	private Major major;
 
 	@Column(name = "university_student_number", nullable = false)
 	private String universityStudentNumber;

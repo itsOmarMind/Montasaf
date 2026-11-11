@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+	<!--/* Site header. Pass the current section key, e.g. ~{fragments/layout :: header('students')}. */-->
+	<th:block th:fragment="header(section)">
+		<a class="skip-link" th:href="@{#main}">Skip to content</a>
+		<header class="site-header">
+			<div class="container site-header-inner">
+				<a class="brand" th:href="@{/}">
+					<span class="brand-name">Montasaf</span>
+					<span class="brand-org">Hail Region Municipality</span>
+				</a>
+
+				<nav class="site-nav-desktop" aria-label="Main">
+					<ul th:replace="~{fragments/layout :: nav-links(${section})}"></ul>
+				</nav>
+
+				<details class="site-nav-mobile">
+					<summary><span class="menu-icon" aria-hidden="true"></span>Menu</summary>
+					<nav aria-label="Main">
+						<ul th:replace="~{fragments/layout :: nav-links(${section})}"></ul>
+					</nav>
+				</details>
+			</div>
+		</header>
+	</th:block>
+
+	<!--/* Navigation links, shared by the desktop and mobile menus. Only one menu is displayed at a time. */-->
+	<ul class="nav-list" th:fragment="nav-links(section)">
+		<li><a class="nav-link" th:href="@{/students}" th:classappend="${section == 'students'} ? 'is-active'" th:aria-current="${section == 'students'} ? 'true'">Students</a></li>
+		<li><a class="nav-link" th:href="@{/universities}" th:classappend="${section == 'universities'} ? 'is-active'" th:aria-current="${section == 'universities'} ? 'true'">Universities</a></li>
+		<li><a class="nav-link" th:href="@{/majors}" th:classappend="${section == 'majors'} ? 'is-active'" th:aria-current="${section == 'majors'} ? 'true'">Majors</a></li>
+		<li><a class="nav-link" th:href="@{/departments}" th:classappend="${section == 'departments'} ? 'is-active'" th:aria-current="${section == 'departments'} ? 'true'">Departments</a></li>
+		<li><a class="nav-link" th:href="@{/admins}" th:classappend="${section == 'admins'} ? 'is-active'" th:aria-current="${section == 'admins'} ? 'true'">Admins</a></li>
+		<li><a class="nav-link" th:href="@{/opportunities}" th:classappend="${section == 'opportunities'} ? 'is-active'" th:aria-current="${section == 'opportunities'} ? 'true'">Opportunities</a></li>
+		<li><a class="nav-link" th:href="@{/opportunity-majors}" th:classappend="${section == 'opportunity-majors'} ? 'is-active'" th:aria-current="${section == 'opportunity-majors'} ? 'true'">Opportunity Majors</a></li>
+		<li><a class="nav-link" th:href="@{/applications}" th:classappend="${section == 'applications'} ? 'is-active'" th:aria-current="${section == 'applications'} ? 'true'">Applications</a></li>
+	</ul>
+
+	<!--/* Site footer. */-->
+	<footer class="site-footer" th:fragment="footer">
+		<div class="container site-footer-inner">
+			<p><span class="site-footer-name">Montasaf</span> · Hail Region Municipality</p>
+			<p>&copy; <span th:text="${#temporals.format(#temporals.createNow(), 'yyyy')}">2026</span></p>
+		</div>
+	</footer>
+</body>
+</html>

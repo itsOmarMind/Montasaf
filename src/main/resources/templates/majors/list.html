@@ -2,28 +2,44 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
 	<meta charset="UTF-8">
-	<title>Majors</title>
-	<link rel="stylesheet" th:href="@{/css/style.css}">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Majors | Montasaf</title>
+	<link rel="stylesheet" th:href="@{/css/app.css(v=20261111)}">
 </head>
 <body>
-	<h1>Majors</h1>
-	<p><a th:href="@{/majors/new}">Add a major</a></p>
+	<th:block th:replace="~{fragments/layout :: header('majors')}"></th:block>
 
-	<p class="notice" th:if="${#lists.isEmpty(majors)}">No majors have been added yet.</p>
+	<main id="main" class="page">
+		<div class="container">
+			<header class="page-header">
+				<div class="page-heading">
+					<h1>Majors</h1>
+					<p class="page-lead">Fields of study used to match students with opportunities.</p>
+				</div>
+				<a class="button button-primary" th:href="@{/majors/new}">Add a major</a>
+			</header>
 
-	<table th:unless="${#lists.isEmpty(majors)}">
-		<thead>
-			<tr>
-				<th>ID</th>
-				<th>Name</th>
-			</tr>
-		</thead>
-		<tbody>
-			<tr th:each="major : ${majors}">
-				<td th:text="${major.majorId}"></td>
-				<td th:text="${major.name}"></td>
-			</tr>
-		</tbody>
-	</table>
+			<p class="notice notice-empty" th:if="${#lists.isEmpty(majors)}">No majors have been added yet.</p>
+
+			<div class="table-scroll" tabindex="0" role="region" aria-label="Majors" th:unless="${#lists.isEmpty(majors)}">
+				<table th:unless="${#lists.isEmpty(majors)}">
+					<thead>
+						<tr>
+							<th>ID</th>
+							<th>Name</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="major : ${majors}">
+							<td th:text="${major.majorId}"></td>
+							<td th:text="${major.name}"></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</main>
+
+	<footer th:replace="~{fragments/layout :: footer}"></footer>
 </body>
 </html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Montasaf | Hail Region Municipality Internships</title>
+	<link rel="stylesheet" th:href="@{/css/app.css(v=20261111)}">
+</head>
+<body>
+	<th:block th:replace="~{fragments/layout :: header('home')}"></th:block>
+
+	<main id="main">
+		<section class="hero" aria-labelledby="hero-title">
+			<div class="container hero-inner">
+				<p class="hero-eyebrow">Hail Region Municipality</p>
+				<h1 id="hero-title">Montasaf</h1>
+				<p class="hero-lead">The internship platform connecting university students with training opportunities across municipality departments.</p>
+				<div class="actions">
+					<a class="button button-primary" th:href="@{/opportunities}">View opportunities</a>
+				</div>
+			</div>
+		</section>
+
+		<div class="container page">
+			<section class="section-group" aria-labelledby="group-students">
+				<div class="section-group-header">
+					<h2 id="group-students">Students</h2>
+					<p>Student records and the universities and majors they belong to.</p>
+				</div>
+				<ul class="section-grid">
+					<li>
+						<article class="section-card">
+							<h3>Students</h3>
+							<p>Register students with their university, major, and contact details.</p>
+							<div class="section-card-links">
+								<a class="button button-primary button-small" th:href="@{/students}">View students</a>
+								<a class="button button-secondary button-small" th:href="@{/students/new}">Add a student</a>
+							</div>
+						</article>
+					</li>
+					<li>
+						<article class="section-card">
+							<h3>Universities</h3>
+							<p>The universities that students are enrolled in.</p>
+							<div class="section-card-links">
+								<a class="button button-primary button-small" th:href="@{/universities}">View universities</a>
+								<a class="button button-secondary button-small" th:href="@{/universities/new}">Add a university</a>
+							</div>
+						</article>
+					</li>
+					<li>
+						<article class="section-card">
+							<h3>Majors</h3>
+							<p>Fields of study used to match students with opportunities.</p>
+							<div class="section-card-links">
+								<a class="button button-primary button-small" th:href="@{/majors}">View majors</a>
+								<a class="button button-secondary button-small" th:href="@{/majors/new}">Add a major</a>
+							</div>
+						</article>
+					</li>
+					<li>
+						<article class="section-card">
+							<h3>Applications</h3>
+							<p>Student applications for opportunity seats and their review status.</p>
+							<div class="section-card-links">
+								<a class="button button-primary button-small" th:href="@{/applications}">View applications</a>
+								<a class="button button-secondary button-small" th:href="@{/applications/new}">Add an application</a>
+							</div>
+						</article>
+					</li>
+				</ul>
+			</section>
+
+			<section class="section-group" aria-labelledby="group-municipality">
+				<div class="section-group-header">
+					<h2 id="group-municipality">Municipality</h2>
+					<p>Departments, their administrators, and the internship opportunities they offer.</p>
+				</div>
+				<ul class="section-grid">
+					<li>
+						<article class="section-card">
+							<h3>Departments</h3>
+							<p>Municipality departments that host interns.</p>
+							<div class="section-card-links">
+								<a class="button button-primary button-small" th:href="@{/departments}">View departments</a>
+								<a class="button button-secondary button-small" th:href="@{/departments/new}">Add a department</a>
+							</div>
+						</article>
+					</li>
+					<li>
+						<article class="section-card">
+							<h3>Admins</h3>
+							<p>Super admins and department admins who manage the platform.</p>
+							<div class="section-card-links">
+								<a class="button button-primary button-small" th:href="@{/admins}">View admins</a>
+								<a class="button button-secondary button-small" th:href="@{/admins/new}">Add an admin</a>
+							</div>
+						</article>
+					</li>
+					<li>
+						<article class="section-card">
+							<h3>Opportunities</h3>
+							<p>Internship opportunities with location, duration, and deadlines.</p>
+							<div class="section-card-links">
+								<a class="button button-primary button-small" th:href="@{/opportunities}">View opportunities</a>
+								<a class="button button-secondary button-small" th:href="@{/opportunities/new}">Add an opportunity</a>
+							</div>
+						</article>
+					</li>
+					<li>
+						<article class="section-card">
+							<h3>Opportunity Majors</h3>
+							<p>The majors each opportunity is open to and their seat counts.</p>
+							<div class="section-card-links">
+								<a class="button button-primary button-small" th:href="@{/opportunity-majors}">View opportunity majors</a>
+								<a class="button button-secondary button-small" th:href="@{/opportunity-majors/new}">Add an opportunity major</a>
+							</div>
+						</article>
+					</li>
+				</ul>
+			</section>
+		</div>
+	</main>
+
+	<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

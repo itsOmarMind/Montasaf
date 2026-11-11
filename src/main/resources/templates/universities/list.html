@@ -2,30 +2,46 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
 	<meta charset="UTF-8">
-	<title>Universities</title>
-	<link rel="stylesheet" th:href="@{/css/style.css}">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Universities | Montasaf</title>
+	<link rel="stylesheet" th:href="@{/css/app.css(v=20261111)}">
 </head>
 <body>
-	<h1>Universities</h1>
-	<p><a th:href="@{/universities/new}">Add a university</a></p>
+	<th:block th:replace="~{fragments/layout :: header('universities')}"></th:block>
 
-	<p class="notice" th:if="${#lists.isEmpty(universities)}">No universities have been added yet.</p>
+	<main id="main" class="page">
+		<div class="container">
+			<header class="page-header">
+				<div class="page-heading">
+					<h1>Universities</h1>
+					<p class="page-lead">The universities that students are enrolled in.</p>
+				</div>
+				<a class="button button-primary" th:href="@{/universities/new}">Add a university</a>
+			</header>
 
-	<table th:unless="${#lists.isEmpty(universities)}">
-		<thead>
-			<tr>
-				<th>ID</th>
-				<th>Name</th>
-				<th>City</th>
-			</tr>
-		</thead>
-		<tbody>
-			<tr th:each="university : ${universities}">
-				<td th:text="${university.universityId}"></td>
-				<td th:text="${university.name}"></td>
-				<td th:text="${university.city}"></td>
-			</tr>
-		</tbody>
-	</table>
+			<p class="notice notice-empty" th:if="${#lists.isEmpty(universities)}">No universities have been added yet.</p>
+
+			<div class="table-scroll" tabindex="0" role="region" aria-label="Universities" th:unless="${#lists.isEmpty(universities)}">
+				<table th:unless="${#lists.isEmpty(universities)}">
+					<thead>
+						<tr>
+							<th>ID</th>
+							<th>Name</th>
+							<th>City</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="university : ${universities}">
+							<td th:text="${university.universityId}"></td>
+							<td th:text="${university.name}"></td>
+							<td th:text="${university.city}"></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</main>
+
+	<footer th:replace="~{fragments/layout :: footer}"></footer>
 </body>
 </html>

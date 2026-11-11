@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Opportunity Majors | Montasaf</title>
+	<link rel="stylesheet" th:href="@{/css/app.css(v=20261111)}">
+</head>
+<body>
+	<th:block th:replace="~{fragments/layout :: header('opportunity-majors')}"></th:block>
+
+	<main id="main" class="page">
+		<div class="container">
+			<header class="page-header">
+				<div class="page-heading">
+					<h1>Opportunity Majors</h1>
+					<p class="page-lead">The majors each opportunity is open to and their seat counts.</p>
+				</div>
+				<a class="button button-primary" th:href="@{/opportunity-majors/new}">Add an opportunity major</a>
+			</header>
+
+			<p class="notice notice-empty" th:if="${#lists.isEmpty(opportunityMajors)}">No opportunity majors have been added yet.</p>
+
+			<div class="table-scroll" tabindex="0" role="region" aria-label="Opportunity Majors" th:unless="${#lists.isEmpty(opportunityMajors)}">
+				<table th:unless="${#lists.isEmpty(opportunityMajors)}">
+					<thead>
+						<tr>
+							<th>Opportunity</th>
+							<th>Status</th>
+							<th>Major</th>
+							<th>Seats Count</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="opportunityMajor : ${opportunityMajors}">
+							<td class="cell-break" th:text="${opportunityMajor.opportunity.title}"></td>
+							<td><span class="badge" th:classappend="${'badge-' + #strings.toLowerCase(opportunityMajor.opportunity.status)}" th:text="${opportunityMajor.opportunity.status}"></span></td>
+							<td th:text="${opportunityMajor.major.name}"></td>
+							<td th:text="${opportunityMajor.seatsCount}"></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</main>
+
+	<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

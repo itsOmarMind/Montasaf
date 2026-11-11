@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Add Application | Montasaf</title>
+	<link rel="stylesheet" th:href="@{/css/app.css(v=20261112)}">
+</head>
+<body>
+	<th:block th:replace="~{fragments/layout :: header('applications')}"></th:block>
+
+	<main id="main" class="page">
+		<div class="container container-narrow">
+			<header class="page-header">
+				<div class="page-heading">
+					<nav class="breadcrumb" aria-label="Breadcrumb">
+						<ol>
+							<li><a th:href="@{/applications}">Applications</a></li>
+							<li aria-current="page">Add Application</li>
+						</ol>
+					</nav>
+					<h1>Add Application</h1>
+				</div>
+			</header>
+
+			<p class="notice" th:if="${#lists.isEmpty(students)}">
+				No students exist yet. <a th:href="@{/students/new}">Add a student</a> first.
+			</p>
+			<p class="notice" th:if="${#lists.isEmpty(opportunityMajors)}">
+				No opportunity majors exist yet. <a th:href="@{/opportunity-majors/new}">Add an opportunity major</a> first.
+			</p>
+
+			<div class="card">
+				<form th:action="@{/applications}" th:object="${applicationForm}" method="post">
+					<p class="error form-error" th:each="error : ${#fields.globalErrors()}" th:text="${error}"></p>
+
+					<!--/* TODO: Replace this temporary dropdown with the logged-in student once student login exists. */-->
+					<div class="field">
+						<label for="studentId">Student</label>
+						<select th:field="*{studentId}" required>
+							<option value="">-- Select a student --</option>
+							<option th:each="student : ${students}" th:value="${student.studentId}" th:text="|${student.fullName} (${student.major.name})|"></option>
+						</select>
+						<span class="error" th:each="error : ${#fields.detailedErrors('studentId')}" th:text="${error.code == 'typeMismatch' ? 'Please select a valid student.' : error.message}"></span>
+					</div>
+
+					<div class="field">
+						<label for="opportunityMajorId">Opportunity Major</label>
+						<select th:field="*{opportunityMajorId}" required>
+							<option value="">-- Select an opportunity major --</option>
+							<option th:each="opportunityMajor : ${opportunityMajors}" th:value="${opportunityMajor.opportunityMajorId}" th:text="|${opportunityMajor.opportunity.title} – ${opportunityMajor.major.name} (${opportunityMajor.seatsCount} seats)|"></option>
+						</select>
+						<p class="hint">The opportunity must be open, its deadline must not have passed, and the major must match the student's major.</p>
+						<span class="error" th:each="error : ${#fields.detailedErrors('opportunityMajorId')}" th:text="${error.code == 'typeMismatch' ? 'Please select a valid opportunity major.' : error.message}"></span>
+					</div>
+
+					<div class="actions form-actions">
+						<button class="button button-primary" type="submit" th:disabled="${#lists.isEmpty(students) or #lists.isEmpty(opportunityMajors)}">Save</button>
+						<a class="button button-secondary" th:href="@{/applications}">Back to applications</a>
+					</div>
+				</form>
+			</div>
+		</div>
+	</main>
+
+	<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
