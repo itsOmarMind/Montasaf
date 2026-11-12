@@ -8,9 +8,9 @@ import lombok.Setter;
 @Setter
 public class ApplicationForm {
 
-	// TODO: Replace this temporary field with the logged-in student once student login exists.
+	// TODO: Replace this temporary field with the logged-in user.
 	@NotNull(message = "Please select a student.")
-	private Integer studentId;
+	private Integer userId;
 
 	@NotNull(message = "Please select an opportunity major.")
 	private Integer opportunityMajorId;

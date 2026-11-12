@@ -77,6 +77,7 @@
 	/* Layout */
 	--container: 68.75rem;
 	--header-height: 4.5rem;
+	--nav-row-height: 3.5rem;
 	--container-narrow: 40rem;
 	--gutter: clamp(1rem, 0.6rem + 2vw, 2rem);
 	--control-height: 3rem;
@@ -276,9 +277,40 @@ a:hover {
 	color: var(--text-inverse);
 }
 
+/* Desktop: the links sit in their own row under the brand and account area. Only logged-in users have links. */
+
+.site-nav-desktop {
+	border-top: 1px solid var(--border);
+}
+
 .site-nav-desktop .nav-list {
 	align-items: center;
 	gap: var(--space-1);
+	margin-inline: calc(-1 * var(--space-3));
+	min-height: var(--nav-row-height);
+}
+
+/* Account area: Log in and Register, or the user's name, role, and Log out */
+
+.site-account {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2) var(--space-3);
+}
+
+.account-name {
+	font-size: 0.9375rem;
+	font-weight: var(--weight-semibold);
+	max-width: 16rem;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.account-logout {
+	display: flex;
+	margin: 0;
 }
 
 /* Mobile menu (details/summary, no JavaScript) */
@@ -380,9 +412,20 @@ a:hover {
 	padding: var(--space-3) var(--space-4);
 }
 
-/* Below 1000px: the menu button replaces the link row (eight links no longer fit at 900px). Only one is ever displayed. */
+.site-nav-mobile .site-account {
+	padding: var(--space-2) var(--space-4) 0;
+}
+
+.site-nav-mobile .nav-list + .site-account {
+	border-top: 1px solid var(--border);
+	margin-top: var(--space-3);
+	padding-top: var(--space-4);
+}
+
+/* Below 1000px: the menu button replaces the link row and the account area (eight links no longer fit at 900px). Only one is ever displayed. */
 @media (max-width: 62.49rem) {
-	.site-nav-desktop {
+	.site-nav-desktop,
+	.site-account-desktop {
 		display: none;
 	}
 
@@ -391,19 +434,10 @@ a:hover {
 	}
 }
 
-/* 1000px to 1100px: tighten the link row so all sections fit on one line. */
-@media (min-width: 62.5rem) and (max-width: 68.74rem) {
-	.site-header-inner {
-		gap: var(--space-4);
-	}
-
-	.site-nav-desktop .nav-list {
-		gap: 0;
-	}
-
-	.site-nav-desktop .nav-link {
-		font-size: var(--text-sm);
-		padding: var(--space-2) 0.5rem;
+/* Desktop, logged in: anchor jumps must also clear the link row. */
+@media (min-width: 62.5rem) {
+	html:has(.site-nav-desktop) {
+		scroll-padding-top: calc(var(--header-height) + var(--nav-row-height) + var(--space-4));
 	}
 }
 
@@ -790,6 +824,17 @@ label {
 	padding-top: var(--space-6);
 }
 
+/* The link under the login and registration cards that leads to the other form. */
+.form-alternative {
+	font-size: 0.9375rem;
+	margin-top: var(--space-5);
+	text-align: center;
+}
+
+.form-alternative a {
+	font-weight: var(--weight-semibold);
+}
+
 /* ==========================================================================
    Messages
    ========================================================================== */
@@ -813,6 +858,12 @@ label {
 .notice a:hover {
 	color: inherit;
 	text-decoration-thickness: 2px;
+}
+
+.notice-success {
+	background: var(--accent-tint);
+	border-color: var(--accent);
+	color: var(--accent-darker);
 }
 
 .notice-empty {

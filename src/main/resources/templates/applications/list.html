@@ -4,7 +4,7 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Applications | Montasaf</title>
-	<link rel="stylesheet" th:href="@{/css/app.css(v=20261112)}">
+	<link rel="stylesheet" th:href="@{/css/app.css(v=20261114)}">
 </head>
 <body>
 	<th:block th:replace="~{fragments/layout :: header('applications')}"></th:block>
@@ -37,8 +37,8 @@
 					</thead>
 					<tbody>
 						<tr th:each="studentApplication : ${applications}">
-							<td th:text="${studentApplication.student.user.fullName}"></td>
-							<td th:text="${studentApplication.student.university.name}"></td>
+							<td th:text="${studentApplication.user.fullName}"></td>
+							<td th:text="${studentApplication.user.university?.name}"></td>
 							<td class="cell-break" th:text="${studentApplication.opportunityMajor.opportunity.title}"></td>
 							<td th:text="${studentApplication.opportunityMajor.major.name}"></td>
 							<td><span class="badge" th:classappend="${'badge-' + #strings.toLowerCase(studentApplication.status)}" th:text="${studentApplication.status}"></span></td>

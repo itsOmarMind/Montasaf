@@ -4,7 +4,7 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Add Application | Montasaf</title>
-	<link rel="stylesheet" th:href="@{/css/app.css(v=20261112)}">
+	<link rel="stylesheet" th:href="@{/css/app.css(v=20261114)}">
 </head>
 <body>
 	<th:block th:replace="~{fragments/layout :: header('applications')}"></th:block>
@@ -24,7 +24,7 @@
 			</header>
 
 			<p class="notice" th:if="${#lists.isEmpty(students)}">
-				No students exist yet. <a th:href="@{/students/new}">Add a student</a> first.
+				No students exist yet. A student must register first.
 			</p>
 			<p class="notice" th:if="${#lists.isEmpty(opportunityMajors)}">
 				No opportunity majors exist yet. <a th:href="@{/opportunity-majors/new}">Add an opportunity major</a> first.
@@ -34,14 +34,14 @@
 				<form th:action="@{/applications}" th:object="${applicationForm}" method="post">
 					<p class="error form-error" th:each="error : ${#fields.globalErrors()}" th:text="${error}"></p>
 
-					<!--/* TODO: Replace this temporary dropdown with the logged-in student once student login exists. */-->
+					<!--/* TODO: Replace this temporary dropdown with the logged-in user. */-->
 					<div class="field">
-						<label for="studentId">Student</label>
-						<select th:field="*{studentId}" required>
+						<label for="userId">Student</label>
+						<select th:field="*{userId}" required>
 							<option value="">-- Select a student --</option>
-							<option th:each="student : ${students}" th:value="${student.studentId}" th:text="|${student.user.fullName} (${student.major.name})|"></option>
+							<option th:each="student : ${students}" th:value="${student.userId}" th:text="|${student.fullName} (${student.major != null ? student.major.name : 'no major'})|"></option>
 						</select>
-						<span class="error" th:each="error : ${#fields.detailedErrors('studentId')}" th:text="${error.code == 'typeMismatch' ? 'Please select a valid student.' : error.message}"></span>
+						<span class="error" th:each="error : ${#fields.detailedErrors('userId')}" th:text="${error.code == 'typeMismatch' ? 'Please select a valid student.' : error.message}"></span>
 					</div>
 
 					<div class="field">

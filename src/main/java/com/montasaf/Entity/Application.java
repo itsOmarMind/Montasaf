@@ -23,7 +23,7 @@ import lombok.ToString;
 
 @Entity
 @Table(name = "applications", uniqueConstraints = @UniqueConstraint(
-		name = "uk_applications_student_opportunity_major", columnNames = {"student_id", "opportunity_major_id"}))
+		name = "uk_applications_user_opportunity_major", columnNames = {"user_id", "opportunity_major_id"}))
 @Getter
 @Setter
 @NoArgsConstructor
@@ -35,10 +35,11 @@ public class Application {
 	@Column(name = "application_id")
 	private Integer applicationId;
 
+	// The student who applied.
 	@ManyToOne(fetch = FetchType.LAZY, optional = false)
-	@JoinColumn(name = "student_id", nullable = false)
+	@JoinColumn(name = "user_id", nullable = false)
 	@ToString.Exclude
-	private Student student;
+	private User user;
 
 	@ManyToOne(fetch = FetchType.LAZY, optional = false)
 	@JoinColumn(name = "opportunity_major_id", nullable = false)

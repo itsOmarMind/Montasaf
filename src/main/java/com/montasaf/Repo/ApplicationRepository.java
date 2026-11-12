@@ -7,13 +7,13 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface ApplicationRepository extends JpaRepository<Application, Integer> {
 
-    /* Loads each application together with its student (and their user), university, opportunity, major and reviewer
+    /* Loads each application together with its user, university, opportunity, major and reviewer
       in one query. Without it, the list page would run many extra queries and could throw LazyInitializationException. */
     @Override
-	@EntityGraph(attributePaths = {"student", "student.user", "student.university", "opportunityMajor", "opportunityMajor.opportunity",
+	@EntityGraph(attributePaths = {"user", "user.university", "opportunityMajor", "opportunityMajor.opportunity",
 			"opportunityMajor.major", "reviewedBy"})
 	List<Application> findAll();
 
-	boolean existsByStudent_StudentIdAndOpportunityMajor_OpportunityMajorId(Integer studentId, Integer opportunityMajorId);
+	boolean existsByUser_UserIdAndOpportunityMajor_OpportunityMajorId(Integer userId, Integer opportunityMajorId);
 
 }

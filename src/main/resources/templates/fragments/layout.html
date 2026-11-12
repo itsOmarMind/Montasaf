@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <body>
-	<!--/* Site header. Pass the current section key, e.g. ~{fragments/layout :: header('students')}. */-->
+	<!--/* Site header. Pass the current section key, e.g. ~{fragments/layout :: header('users')}. */-->
 	<th:block th:fragment="header(section)">
 		<a class="skip-link" th:href="@{#main}">Skip to content</a>
 		<header class="site-header">
@@ -11,31 +11,55 @@
 					<span class="brand-org">Hail Region Municipality</span>
 				</a>
 
-				<nav class="site-nav-desktop" aria-label="Main">
-					<ul th:replace="~{fragments/layout :: nav-links(${section})}"></ul>
-				</nav>
+				<div class="site-account site-account-desktop">
+					<th:block th:replace="~{fragments/layout :: account}"></th:block>
+				</div>
 
 				<details class="site-nav-mobile">
 					<summary><span class="menu-icon" aria-hidden="true"></span>Menu</summary>
 					<nav aria-label="Main">
 						<ul th:replace="~{fragments/layout :: nav-links(${section})}"></ul>
+						<div class="site-account">
+							<th:block th:replace="~{fragments/layout :: account}"></th:block>
+						</div>
 					</nav>
 				</details>
 			</div>
+
+			<nav class="site-nav-desktop" aria-label="Main" sec:authorize="isAuthenticated()">
+				<div class="container">
+					<ul th:replace="~{fragments/layout :: nav-links(${section})}"></ul>
+				</div>
+			</nav>
 		</header>
 	</th:block>
 
-	<!--/* Navigation links, shared by the desktop and mobile menus. Only one menu is displayed at a time. */-->
-	<ul class="nav-list" th:fragment="nav-links(section)">
-		<li><a class="nav-link" th:href="@{/students}" th:classappend="${section == 'students'} ? 'is-active'" th:aria-current="${section == 'students'} ? 'true'">Students</a></li>
+	<!--/* Navigation links, shared by the desktop and mobile menus. Only one menu is displayed at a time.
+	       Each link is shown only to the roles SecurityConfig lets open it; every section needs a login. */-->
+	<ul class="nav-list" th:fragment="nav-links(section)" sec:authorize="isAuthenticated()">
 		<li><a class="nav-link" th:href="@{/universities}" th:classappend="${section == 'universities'} ? 'is-active'" th:aria-current="${section == 'universities'} ? 'true'">Universities</a></li>
 		<li><a class="nav-link" th:href="@{/majors}" th:classappend="${section == 'majors'} ? 'is-active'" th:aria-current="${section == 'majors'} ? 'true'">Majors</a></li>
 		<li><a class="nav-link" th:href="@{/departments}" th:classappend="${section == 'departments'} ? 'is-active'" th:aria-current="${section == 'departments'} ? 'true'">Departments</a></li>
-		<li><a class="nav-link" th:href="@{/users}" th:classappend="${section == 'users'} ? 'is-active'" th:aria-current="${section == 'users'} ? 'true'">Users</a></li>
+		<li sec:authorize="hasRole('SUPER_ADMIN')"><a class="nav-link" th:href="@{/users}" th:classappend="${section == 'users'} ? 'is-active'" th:aria-current="${section == 'users'} ? 'true'">Users</a></li>
 		<li><a class="nav-link" th:href="@{/opportunities}" th:classappend="${section == 'opportunities'} ? 'is-active'" th:aria-current="${section == 'opportunities'} ? 'true'">Opportunities</a></li>
-		<li><a class="nav-link" th:href="@{/opportunity-majors}" th:classappend="${section == 'opportunity-majors'} ? 'is-active'" th:aria-current="${section == 'opportunity-majors'} ? 'true'">Opportunity Majors</a></li>
+		<li sec:authorize="hasRole('DEPARTMENT_ADMIN')"><a class="nav-link" th:href="@{/opportunity-majors}" th:classappend="${section == 'opportunity-majors'} ? 'is-active'" th:aria-current="${section == 'opportunity-majors'} ? 'true'">Opportunity Majors</a></li>
 		<li><a class="nav-link" th:href="@{/applications}" th:classappend="${section == 'applications'} ? 'is-active'" th:aria-current="${section == 'applications'} ? 'true'">Applications</a></li>
 	</ul>
+
+	<!--/* Account area, shared by the header and the mobile menu. currentUser comes from CurrentUserAdvice. */-->
+	<th:block th:fragment="account">
+		<th:block sec:authorize="isAnonymous()">
+			<a class="button button-secondary button-small" th:href="@{/login}">Log in</a>
+			<a class="button button-primary button-small" th:href="@{/register}">Register</a>
+		</th:block>
+		<th:block sec:authorize="isAuthenticated()">
+			<span class="account-name" th:text="${currentUser != null ? currentUser.fullName : #authentication.name}"></span>
+			<span class="badge" th:if="${currentUser != null}" th:classappend="${currentUser.role.name() == 'SUPER_ADMIN' ? 'badge-super' : (currentUser.role.name() == 'DEPARTMENT_ADMIN' ? 'badge-department' : 'badge-user')}" th:text="${currentUser.role}"></span>
+			<form class="account-logout" th:action="@{/logout}" method="post">
+				<button class="button button-secondary button-small" type="submit">Log out</button>
+			</form>
+		</th:block>
+	</th:block>
 
 	<!--/* Site footer. */-->
 	<footer class="site-footer" th:fragment="footer">

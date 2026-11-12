@@ -13,6 +13,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -52,6 +53,29 @@ public class User {
 	@JoinColumn(name = "department_id")
 	@ToString.Exclude
 	private Department department;
+
+	// Student details, filled in at registration. Empty for accounts created before they were required.
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "university_id")
+	@ToString.Exclude
+	private University university;
+
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "major_id")
+	@ToString.Exclude
+	private Major major;
+
+	@Column(name = "university_student_number")
+	private String universityStudentNumber;
+
+	@Column(name = "national_id", unique = true)
+	private String nationalId;
+
+	@Column(name = "phone")
+	private String phone;
+
+	@Column(name = "gpa", precision = 3, scale = 2)
+	private BigDecimal gpa;
 
 	@Column(name = "created_at", nullable = false, updatable = false)
 	@Setter(AccessLevel.NONE)

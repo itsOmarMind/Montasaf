@@ -4,12 +4,12 @@ import com.montasaf.Dto.Application.ApplicationForm;
 import com.montasaf.Entity.Application;
 import com.montasaf.Entity.Opportunity;
 import com.montasaf.Entity.OpportunityMajor;
-import com.montasaf.Entity.Student;
+import com.montasaf.Entity.User;
 import com.montasaf.Enums.ApplicationStatus;
 import com.montasaf.Enums.OpportunityStatus;
 import com.montasaf.Repo.ApplicationRepository;
 import com.montasaf.Repo.OpportunityMajorRepository;
-import com.montasaf.Repo.StudentRepository;
+import com.montasaf.Repo.UserRepository;
 import com.montasaf.Service.StudentFormException;
 import java.time.LocalDate;
 import lombok.RequiredArgsConstructor;
@@ -22,16 +22,21 @@ import org.springframework.transaction.annotation.Transactional;
 public class InsertApplicationService {
 
 	private final ApplicationRepository applicationRepository;
-	private final StudentRepository studentRepository;
+	private final UserRepository userRepository;
 	private final OpportunityMajorRepository opportunityMajorRepository;
 
 	@Transactional
 	public Application insert(ApplicationForm form) {
-		Student student = studentRepository.findById(form.getStudentId())
-				.orElseThrow(() -> new StudentFormException("studentId", "The selected student does not exist."));
+		User user = userRepository.findById(form.getUserId())
+				.orElseThrow(() -> new StudentFormException("userId", "The selected student does not exist."));
 		OpportunityMajor opportunityMajor = opportunityMajorRepository.findById(form.getOpportunityMajorId())
 				.orElseThrow(() -> new StudentFormException("opportunityMajorId",
 						"The selected opportunity major does not exist."));
+
+		// Accounts created before student details were required have no major.
+		if (user.getMajor() == null) {
+			throw new StudentFormException("userId", "This account has no major, so it cannot apply.");
+		}
 
 		Opportunity opportunity = opportunityMajor.getOpportunity();
 		if (opportunity.getStatus() != OpportunityStatus.OPEN) {
@@ -40,16 +45,16 @@ public class InsertApplicationService {
 		if (LocalDate.now().isAfter(opportunity.getApplicationDeadline())) {
 			throw new StudentFormException("opportunityMajorId", "The application deadline for this opportunity has passed.");
 		}
-		if (!student.getMajor().getMajorId().equals(opportunityMajor.getMajor().getMajorId())) {
+		if (!user.getMajor().getMajorId().equals(opportunityMajor.getMajor().getMajorId())) {
 			throw new StudentFormException("opportunityMajorId", "This seat is for a different major than the student's major.");
 		}
-		if (applicationRepository.existsByStudent_StudentIdAndOpportunityMajor_OpportunityMajorId(
-				student.getStudentId(), opportunityMajor.getOpportunityMajorId())) {
+		if (applicationRepository.existsByUser_UserIdAndOpportunityMajor_OpportunityMajorId(
+				user.getUserId(), opportunityMajor.getOpportunityMajorId())) {
 			throw duplicateApplication();
 		}
 
 		Application application = new Application();
-		application.setStudent(student);
+		application.setUser(user);
 		application.setOpportunityMajor(opportunityMajor);
 		application.setStatus(ApplicationStatus.PENDING);
 		application.setReviewedBy(null);

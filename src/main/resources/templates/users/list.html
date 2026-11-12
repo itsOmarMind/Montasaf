@@ -4,7 +4,7 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Users | Montasaf</title>
-	<link rel="stylesheet" th:href="@{/css/app.css(v=20261113)}">
+	<link rel="stylesheet" th:href="@{/css/app.css(v=20261114)}">
 </head>
 <body>
 	<th:block th:replace="~{fragments/layout :: header('users')}"></th:block>
@@ -14,21 +14,26 @@
 			<header class="page-header">
 				<div class="page-heading">
 					<h1>Users</h1>
-					<p class="page-lead">Everyone with an account: users, department admins, and super admins.</p>
+					<p class="page-lead">Everyone with an account: students (users), department admins, and super admins.</p>
 				</div>
-				<a class="button button-primary" th:href="@{/users/new}">Add a user</a>
 			</header>
 
 			<p class="notice notice-empty" th:if="${#lists.isEmpty(users)}">No users have been added yet.</p>
 
 			<div class="table-scroll" tabindex="0" role="region" aria-label="Users" th:unless="${#lists.isEmpty(users)}">
-				<table class="table-medium">
+				<table class="table-wide">
 					<thead>
 						<tr>
 							<th>Full Name</th>
 							<th>Email</th>
 							<th>Role</th>
 							<th>Department</th>
+							<th>University</th>
+							<th>Major</th>
+							<th>Student Number</th>
+							<th>National ID</th>
+							<th>Phone</th>
+							<th>GPA</th>
 						</tr>
 					</thead>
 					<tbody>
@@ -37,6 +42,12 @@
 							<td class="cell-break" th:text="${user.email}"></td>
 							<td><span class="badge" th:classappend="${user.role.name() == 'SUPER_ADMIN' ? 'badge-super' : (user.role.name() == 'DEPARTMENT_ADMIN' ? 'badge-department' : 'badge-user')}" th:text="${user.role}"></span></td>
 							<td th:text="${user.department != null ? user.department.name : 'None'}"></td>
+							<td th:text="${user.university?.name}"></td>
+							<td th:text="${user.major?.name}"></td>
+							<td class="cell-break" th:text="${user.universityStudentNumber}"></td>
+							<td class="cell-break" th:text="${user.nationalId}"></td>
+							<td th:text="${user.phone}"></td>
+							<td th:text="${user.gpa}"></td>
 						</tr>
 					</tbody>
 				</table>

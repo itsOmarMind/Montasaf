@@ -4,18 +4,23 @@ import com.montasaf.Entity.User;
 import com.montasaf.Enums.UserRole;
 import java.util.Collection;
 import java.util.List;
+import java.util.Optional;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface UserRepository extends JpaRepository<User, Integer> {
 
 	@Override
-	@EntityGraph(attributePaths = {"department"})
+	@EntityGraph(attributePaths = {"department", "university", "major"})
 	List<User> findAll();
 
-	@EntityGraph(attributePaths = {"department"})
+	@EntityGraph(attributePaths = {"department", "university", "major"})
 	List<User> findByRoleIn(Collection<UserRole> roles);
 
+	Optional<User> findByEmailIgnoreCase(String email);
+
 	boolean existsByEmailIgnoreCase(String email);
+
+	boolean existsByNationalId(String nationalId);
 
 }

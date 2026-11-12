@@ -4,7 +4,7 @@ import com.montasaf.Dto.Application.ApplicationForm;
 import com.montasaf.Service.StudentFormException;
 import com.montasaf.Service.Application.InsertApplicationService;
 import com.montasaf.Service.OpportunityMajor.FindAllOpportunityMajorsService;
-import com.montasaf.Service.Student.FindAllStudentsService;
+import com.montasaf.Service.User.FindStudentsService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
@@ -21,7 +21,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 public class InsertApplicationController {
 
 	private final InsertApplicationService insertApplicationService;
-	private final FindAllStudentsService findAllStudentsService;
+	private final FindStudentsService findStudentsService;
 	private final FindAllOpportunityMajorsService findAllOpportunityMajorsService;
 
 	@GetMapping("/new")
@@ -52,9 +52,9 @@ public class InsertApplicationController {
 		return "applications/form";
 	}
 
-	// TODO: Replace the student dropdown with the logged-in student once student login exists.
+	// TODO: Replace the student dropdown with the logged-in user.
 	private void addDropdownOptions(Model model) {
-		model.addAttribute("students", findAllStudentsService.findAll());
+		model.addAttribute("students", findStudentsService.findAll());
 		model.addAttribute("opportunityMajors", findAllOpportunityMajorsService.findAll());
 	}
 

@@ -4,7 +4,7 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Montasaf | Hail Region Municipality Internships</title>
-	<link rel="stylesheet" th:href="@{/css/app.css(v=20261111)}">
+	<link rel="stylesheet" th:href="@{/css/app.css(v=20261114)}">
 </head>
 <body>
 	<th:block th:replace="~{fragments/layout :: header('home')}"></th:block>
@@ -25,19 +25,9 @@
 			<section class="section-group" aria-labelledby="group-students">
 				<div class="section-group-header">
 					<h2 id="group-students">Students</h2>
-					<p>Student records and the universities and majors they belong to.</p>
+					<p>The universities and majors students belong to, and their applications.</p>
 				</div>
 				<ul class="section-grid">
-					<li>
-						<article class="section-card">
-							<h3>Students</h3>
-							<p>Register students with their university, major, and contact details.</p>
-							<div class="section-card-links">
-								<a class="button button-primary button-small" th:href="@{/students}">View students</a>
-								<a class="button button-secondary button-small" th:href="@{/students/new}">Add a student</a>
-							</div>
-						</article>
-					</li>
 					<li>
 						<article class="section-card">
 							<h3>Universities</h3>
@@ -93,7 +83,6 @@
 							<p>Everyone with an account: users, department admins, and super admins.</p>
 							<div class="section-card-links">
 								<a class="button button-primary button-small" th:href="@{/users}">View users</a>
-								<a class="button button-secondary button-small" th:href="@{/users/new}">Add a user</a>
 							</div>
 						</article>
 					</li>
