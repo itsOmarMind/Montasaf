@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
@@ -27,6 +27,7 @@
 					<h2 id="group-students">Students</h2>
 					<p>The universities and majors students belong to, and their applications.</p>
 				</div>
+				<!--/* Each card and link is shown only to the roles SecurityConfig lets open it. */-->
 				<ul class="section-grid">
 					<li>
 						<article class="section-card">
@@ -34,7 +35,7 @@
 							<p>The universities that students are enrolled in.</p>
 							<div class="section-card-links">
 								<a class="button button-primary button-small" th:href="@{/universities}">View universities</a>
-								<a class="button button-secondary button-small" th:href="@{/universities/new}">Add a university</a>
+								<a class="button button-secondary button-small" sec:authorize="hasRole('SUPER_ADMIN')" th:href="@{/universities/new}">Add a university</a>
 							</div>
 						</article>
 					</li>
@@ -44,17 +45,17 @@
 							<p>Fields of study used to match students with opportunities.</p>
 							<div class="section-card-links">
 								<a class="button button-primary button-small" th:href="@{/majors}">View majors</a>
-								<a class="button button-secondary button-small" th:href="@{/majors/new}">Add a major</a>
+								<a class="button button-secondary button-small" sec:authorize="hasRole('SUPER_ADMIN')" th:href="@{/majors/new}">Add a major</a>
 							</div>
 						</article>
 					</li>
 					<li>
 						<article class="section-card">
 							<h3>Applications</h3>
-							<p>Student applications for opportunity seats and their review status.</p>
+							<p>The opportunities you have applied for and their review status.</p>
 							<div class="section-card-links">
 								<a class="button button-primary button-small" th:href="@{/applications/my}">My applications</a>
-								<a class="button button-secondary button-small" th:href="@{/applications}">All applications</a>
+								<a class="button button-secondary button-small" sec:authorize="hasRole('DEPARTMENT_ADMIN')" th:href="@{/applications}">All applications</a>
 							</div>
 						</article>
 					</li>
@@ -73,11 +74,11 @@
 							<p>Municipality departments that host interns.</p>
 							<div class="section-card-links">
 								<a class="button button-primary button-small" th:href="@{/departments}">View departments</a>
-								<a class="button button-secondary button-small" th:href="@{/departments/new}">Add a department</a>
+								<a class="button button-secondary button-small" sec:authorize="hasRole('SUPER_ADMIN')" th:href="@{/departments/new}">Add a department</a>
 							</div>
 						</article>
 					</li>
-					<li>
+					<li sec:authorize="hasRole('SUPER_ADMIN')">
 						<article class="section-card">
 							<h3>Users</h3>
 							<p>Everyone with an account: users, department admins, and super admins.</p>
@@ -92,11 +93,11 @@
 							<p>Internship opportunities with location, duration, and deadlines.</p>
 							<div class="section-card-links">
 								<a class="button button-primary button-small" th:href="@{/opportunities}">View opportunities</a>
-								<a class="button button-secondary button-small" th:href="@{/opportunities/new}">Add an opportunity</a>
+								<a class="button button-secondary button-small" sec:authorize="hasRole('DEPARTMENT_ADMIN')" th:href="@{/opportunities/new}">Add an opportunity</a>
 							</div>
 						</article>
 					</li>
-					<li>
+					<li sec:authorize="hasRole('DEPARTMENT_ADMIN')">
 						<article class="section-card">
 							<h3>Opportunity Majors</h3>
 							<p>The majors each opportunity is open to and their seat counts.</p>

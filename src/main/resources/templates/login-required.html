@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Login Required | Montasaf</title>
+	<link rel="stylesheet" th:href="@{/css/app.css(v=20261114)}">
+</head>
+<body>
+	<th:block th:replace="~{fragments/layout :: header('login-required')}"></th:block>
+
+	<main id="main" class="page">
+		<div class="container container-narrow">
+			<header class="page-header">
+				<div class="page-heading">
+					<h1>Login Required</h1>
+				</div>
+			</header>
+
+			<div class="card">
+				<p>Please log in to view this page.</p>
+
+				<div class="actions form-actions">
+					<a class="button button-primary" th:href="@{/login}">Log in</a>
+					<a class="button button-secondary" th:href="@{/register}">Register</a>
+				</div>
+			</div>
+		</div>
+	</main>
+
+	<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

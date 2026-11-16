@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,8 +26,12 @@
 			<p class="notice" th:if="${#lists.isEmpty(opportunities)}">
 				No opportunities exist yet. <a th:href="@{/opportunities/new}">Add an opportunity</a> first.
 			</p>
-			<p class="notice" th:if="${#lists.isEmpty(majors)}">
+			<!--/* Only a SUPER_ADMIN can add a major, so only they are given the link. */-->
+			<p class="notice" sec:authorize="hasRole('SUPER_ADMIN')" th:if="${#lists.isEmpty(majors)}">
 				No majors exist yet. <a th:href="@{/majors/new}">Add a major</a> first.
+			</p>
+			<p class="notice" sec:authorize="!hasRole('SUPER_ADMIN')" th:if="${#lists.isEmpty(majors)}">
+				No majors exist yet. A super admin must add one first.
 			</p>
 
 			<div class="card">

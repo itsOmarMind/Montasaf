@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>My Applications | Montasaf</title>
+	<link rel="stylesheet" th:href="@{/css/app.css(v=20261114)}">
+</head>
+<body>
+	<th:block th:replace="~{fragments/layout :: header('my-applications')}"></th:block>
+
+	<main id="main" class="page">
+		<div class="container">
+			<header class="page-header">
+				<div class="page-heading">
+					<h1>My Applications</h1>
+					<p class="page-lead">The opportunities you have applied for, newest first.</p>
+				</div>
+				<a class="button button-primary" th:href="@{/opportunities}">Browse opportunities</a>
+			</header>
+
+			<p class="notice notice-success" th:if="${successMessage}" th:text="${successMessage}"></p>
+			<p class="notice notice-error" th:if="${errorMessage}" th:text="${errorMessage}"></p>
+
+			<p class="notice notice-empty" th:if="${#lists.isEmpty(applications)}">
+				You have not applied for anything yet. <a th:href="@{/opportunities}">Browse the open opportunities</a> to get started.
+			</p>
+
+			<!--/* "application" is a reserved Thymeleaf variable, so each row is named studentApplication. */-->
+			<div class="table-scroll" tabindex="0" role="region" aria-label="My applications" th:unless="${#lists.isEmpty(applications)}">
+				<table class="table-wide">
+					<thead>
+						<tr>
+							<th>Opportunity</th>
+							<th>Department</th>
+							<th>Major</th>
+							<th>Status</th>
+							<th>Applied At</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="studentApplication : ${applications}">
+							<td class="cell-break" th:text="${studentApplication.opportunityMajor.opportunity.title}"></td>
+							<td th:text="${studentApplication.opportunityMajor.opportunity.department.name}"></td>
+							<td th:text="${studentApplication.opportunityMajor.major.name}"></td>
+							<td><span class="badge" th:classappend="${'badge-' + #strings.toLowerCase(studentApplication.status)}" th:text="${studentApplication.status}"></span></td>
+							<td class="cell-nowrap" th:text="${#temporals.format(studentApplication.appliedAt, 'yyyy-MM-dd HH:mm')}"></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</main>
+
+	<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

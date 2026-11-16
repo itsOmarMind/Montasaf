@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,7 +16,8 @@
 					<h1>Departments</h1>
 					<p class="page-lead">Municipality departments that host interns.</p>
 				</div>
-				<a class="button button-primary" th:href="@{/departments/new}">Add a department</a>
+				<!--/* Only the roles SecurityConfig lets open the form see the link. */-->
+				<a class="button button-primary" sec:authorize="hasRole('SUPER_ADMIN')" th:href="@{/departments/new}">Add a department</a>
 			</header>
 
 			<p class="notice notice-empty" th:if="${#lists.isEmpty(departments)}">No departments have been added yet.</p>

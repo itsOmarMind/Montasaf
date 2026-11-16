@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Register | Montasaf</title>
+	<link rel="stylesheet" th:href="@{/css/app.css(v=20261114)}">
+</head>
+<body>
+	<th:block th:replace="~{fragments/layout :: header('register')}"></th:block>
+
+	<main id="main" class="page">
+		<div class="container container-narrow">
+			<header class="page-header">
+				<div class="page-heading">
+					<h1>Register</h1>
+				</div>
+			</header>
+
+			<div class="card">
+				<form th:action="@{/register}" th:object="${registerForm}" method="post">
+					<div class="field">
+						<label for="fullName">Full Name</label>
+						<input type="text" th:field="*{fullName}" autocomplete="name" required>
+						<span class="error" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></span>
+					</div>
+
+					<div class="field">
+						<label for="email">Email</label>
+						<input type="email" th:field="*{email}" autocomplete="username" required>
+						<span class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+						<span class="error" th:if="${emailError}" th:text="${emailError}"></span>
+					</div>
+
+					<div class="field">
+						<label for="universityId">University</label>
+						<select th:field="*{universityId}" required>
+							<option value="">-- Select a university --</option>
+							<option th:each="university : ${universities}" th:value="${university.universityId}" th:text="${university.name}"></option>
+						</select>
+						<span class="error" th:if="${#fields.hasErrors('universityId')}">Please select a valid university.</span>
+					</div>
+
+					<div class="field">
+						<label for="majorId">Major</label>
+						<select th:field="*{majorId}" required>
+							<option value="">-- Select a major --</option>
+							<option th:each="major : ${majors}" th:value="${major.majorId}" th:text="${major.name}"></option>
+						</select>
+						<span class="error" th:if="${#fields.hasErrors('majorId')}">Please select a valid major.</span>
+					</div>
+
+					<div class="field">
+						<label for="universityStudentNumber">University Student Number</label>
+						<input type="text" th:field="*{universityStudentNumber}" required>
+						<span class="error" th:if="${#fields.hasErrors('universityStudentNumber')}" th:errors="*{universityStudentNumber}"></span>
+					</div>
+
+					<div class="field">
+						<label for="nationalId">National ID</label>
+						<input type="text" th:field="*{nationalId}" required>
+						<span class="error" th:if="${#fields.hasErrors('nationalId')}" th:errors="*{nationalId}"></span>
+					</div>
+
+					<div class="field">
+						<label for="phone">Phone (optional)</label>
+						<input type="text" th:field="*{phone}" autocomplete="tel">
+						<span class="error" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></span>
+					</div>
+
+					<div class="field">
+						<label for="gpa">GPA (optional)</label>
+						<input type="number" th:field="*{gpa}" min="0" max="5" step="0.01">
+						<span class="error" th:if="${#fields.hasErrors('gpa')}">GPA must be a number from 0.00 to 5.00 with at most 2 decimal places.</span>
+					</div>
+
+					<!--/* The password inputs have no th:field, so a failed submission never refills them. */-->
+					<div class="field">
+						<label for="password">Password</label>
+						<input type="password" id="password" name="password" autocomplete="new-password" minlength="8" required>
+						<span class="error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></span>
+						<p class="hint">At least 8 characters, with one number and one uppercase letter.</p>
+					</div>
+
+					<div class="field">
+						<label for="confirmPassword">Confirm Password</label>
+						<input type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password" required>
+						<span class="error" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"></span>
+						<span class="error" th:if="${confirmPasswordError}" th:text="${confirmPasswordError}"></span>
+					</div>
+
+					<div class="actions form-actions">
+						<button class="button button-primary" type="submit">Register</button>
+					</div>
+				</form>
+			</div>
+
+			<p class="hint form-alternative">Already have an account? <a th:href="@{/login}">Log in</a></p>
+		</div>
+	</main>
+
+	<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

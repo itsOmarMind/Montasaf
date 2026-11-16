@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,7 +16,8 @@
 					<h1>Opportunities</h1>
 					<p class="page-lead">Internship opportunities offered by municipality departments.</p>
 				</div>
-				<a class="button button-primary" th:href="@{/opportunities/new}">Add an opportunity</a>
+				<!--/* Only the roles SecurityConfig lets open the form see the link. */-->
+				<a class="button button-primary" sec:authorize="hasRole('DEPARTMENT_ADMIN')" th:href="@{/opportunities/new}">Add an opportunity</a>
 			</header>
 
 			<p class="notice notice-success" th:if="${successMessage}" th:text="${successMessage}"></p>
