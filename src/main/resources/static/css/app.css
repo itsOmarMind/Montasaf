@@ -290,7 +290,7 @@ a:hover {
 	min-height: var(--nav-row-height);
 }
 
-/* Account area: Log in and Register, or the user's name, role, and Log out */
+/* Account area: Log in and Register, or a menu holding the user's name, role, Edit profile, and Log out */
 
 .site-account {
 	align-items: center;
@@ -299,18 +299,112 @@ a:hover {
 	gap: var(--space-2) var(--space-3);
 }
 
+/* Account menu (details/summary, no JavaScript). The menu floats, so it never makes the header taller. */
+
+.account-menu {
+	position: relative;
+}
+
+.account-trigger {
+	align-items: center;
+	background: var(--surface);
+	border: 1px solid var(--border-strong);
+	border-radius: var(--radius);
+	color: var(--text);
+	cursor: pointer;
+	display: inline-flex;
+	gap: var(--space-2);
+	list-style: none;
+	min-height: 2.75rem;
+	padding: var(--space-1) var(--space-3);
+	text-decoration: none;
+	user-select: none;
+}
+
+.account-trigger::-webkit-details-marker,
+.account-trigger::marker {
+	content: "";
+	display: none;
+}
+
+.account-trigger:hover,
+.account-menu[open] .account-trigger {
+	background: var(--accent-tint);
+	border-color: var(--accent);
+}
+
 .account-name {
 	font-size: 0.9375rem;
 	font-weight: var(--weight-semibold);
-	max-width: 16rem;
+	max-width: 12rem;
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
 
+.account-caret {
+	border-bottom: 2px solid currentColor;
+	border-right: 2px solid currentColor;
+	flex: none;
+	height: 0.4rem;
+	transform: translateY(-0.125rem) rotate(45deg);
+	transition: transform var(--duration) ease;
+	width: 0.4rem;
+}
+
+.account-menu[open] .account-caret {
+	transform: translateY(0.125rem) rotate(225deg);
+}
+
+.account-dropdown {
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow-lg);
+	margin-top: var(--space-1);
+	min-width: 11rem;
+	overflow: hidden;
+	position: absolute;
+	right: 0;
+	top: 100%;
+	z-index: 60;
+}
+
+.account-item {
+	background: none;
+	border: 0;
+	color: var(--text);
+	cursor: pointer;
+	display: block;
+	font-family: inherit;
+	font-size: var(--text-sm);
+	font-weight: var(--weight-semibold);
+	padding: var(--space-3) var(--space-4);
+	text-align: left;
+	text-decoration: none;
+	white-space: nowrap;
+	width: 100%;
+}
+
+.account-item:hover,
+.account-item:focus-visible {
+	background: var(--accent-tint);
+	color: var(--accent-dark);
+}
+
+.account-item:focus-visible {
+	outline: 2px solid var(--focus);
+	outline-offset: -2px;
+}
+
 .account-logout {
-	display: flex;
+	display: block;
 	margin: 0;
+}
+
+/* Thin divider, only when Edit profile is above it. */
+.account-item + .account-logout {
+	border-top: 1px solid var(--border);
 }
 
 /* Mobile menu (details/summary, no JavaScript) */
@@ -414,6 +508,22 @@ a:hover {
 
 .site-nav-mobile .site-account {
 	padding: var(--space-2) var(--space-4) 0;
+}
+
+/* Inside the mobile menu the panel already scrolls and clips, so the account menu opens in the flow instead of floating. */
+.site-nav-mobile .account-menu,
+.site-nav-mobile .account-dropdown {
+	width: 100%;
+}
+
+.site-nav-mobile .account-trigger {
+	justify-content: space-between;
+	width: 100%;
+}
+
+.site-nav-mobile .account-dropdown {
+	box-shadow: none;
+	position: static;
 }
 
 .site-nav-mobile .nav-list + .site-account {
@@ -864,6 +974,12 @@ label {
 	background: var(--accent-tint);
 	border-color: var(--accent);
 	color: var(--accent-darker);
+}
+
+.notice-error {
+	background: var(--error-tint);
+	border-color: var(--error);
+	color: var(--error);
 }
 
 .notice-empty {

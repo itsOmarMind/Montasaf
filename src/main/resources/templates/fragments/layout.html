@@ -43,7 +43,8 @@
 		<li sec:authorize="hasRole('SUPER_ADMIN')"><a class="nav-link" th:href="@{/users}" th:classappend="${section == 'users'} ? 'is-active'" th:aria-current="${section == 'users'} ? 'true'">Users</a></li>
 		<li><a class="nav-link" th:href="@{/opportunities}" th:classappend="${section == 'opportunities'} ? 'is-active'" th:aria-current="${section == 'opportunities'} ? 'true'">Opportunities</a></li>
 		<li sec:authorize="hasRole('DEPARTMENT_ADMIN')"><a class="nav-link" th:href="@{/opportunity-majors}" th:classappend="${section == 'opportunity-majors'} ? 'is-active'" th:aria-current="${section == 'opportunity-majors'} ? 'true'">Opportunity Majors</a></li>
-		<li><a class="nav-link" th:href="@{/applications}" th:classappend="${section == 'applications'} ? 'is-active'" th:aria-current="${section == 'applications'} ? 'true'">Applications</a></li>
+		<li sec:authorize="hasRole('DEPARTMENT_ADMIN')"><a class="nav-link" th:href="@{/applications}" th:classappend="${section == 'applications'} ? 'is-active'" th:aria-current="${section == 'applications'} ? 'true'">Applications</a></li>
+		<li><a class="nav-link" th:href="@{/applications/my}" th:classappend="${section == 'my-applications'} ? 'is-active'" th:aria-current="${section == 'my-applications'} ? 'true'">My applications</a></li>
 	</ul>
 
 	<!--/* Account area, shared by the header and the mobile menu. currentUser comes from CurrentUserAdvice. */-->
@@ -53,11 +54,20 @@
 			<a class="button button-primary button-small" th:href="@{/register}">Register</a>
 		</th:block>
 		<th:block sec:authorize="isAuthenticated()">
-			<span class="account-name" th:text="${currentUser != null ? currentUser.fullName : #authentication.name}"></span>
-			<span class="badge" th:if="${currentUser != null}" th:classappend="${currentUser.role.name() == 'SUPER_ADMIN' ? 'badge-super' : (currentUser.role.name() == 'DEPARTMENT_ADMIN' ? 'badge-department' : 'badge-user')}" th:text="${currentUser.role}"></span>
-			<form class="account-logout" th:action="@{/logout}" method="post">
-				<button class="button button-secondary button-small" type="submit">Log out</button>
-			</form>
+			<!--/* The name opens a menu (details/summary, no JavaScript); visitors without a loaded account just see the email and can only log out. */-->
+			<details class="account-menu">
+				<summary class="account-trigger">
+					<span class="account-name" th:text="${currentUser != null} ? ${currentUser.fullName} : ${#authentication.name}"></span>
+					<span class="badge" th:if="${currentUser != null}" th:classappend="${currentUser.role.name() == 'SUPER_ADMIN' ? 'badge-super' : (currentUser.role.name() == 'DEPARTMENT_ADMIN' ? 'badge-department' : 'badge-user')}" th:text="${currentUser.role}"></span>
+					<span class="account-caret" aria-hidden="true"></span>
+				</summary>
+				<div class="account-dropdown">
+					<a class="account-item" th:if="${currentUser != null}" th:href="@{/users/update/{id}(id=${currentUser.userId})}">Edit profile</a>
+					<form class="account-logout" th:action="@{/logout}" method="post">
+						<button class="account-item" type="submit">Log out</button>
+					</form>
+				</div>
+			</details>
 		</th:block>
 	</th:block>
 

@@ -48,13 +48,11 @@ public class User {
 	@Column(name = "role", nullable = false)
 	private UserRole role = UserRole.USER;
 
-	// Required for DEPARTMENT_ADMIN. Empty for USER and SUPER_ADMIN.
 	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "department_id")
 	@ToString.Exclude
 	private Department department;
 
-	// Student details, filled in at registration. Empty for accounts created before they were required.
 	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "university_id")
 	@ToString.Exclude

@@ -14,6 +14,11 @@ public interface ApplicationRepository extends JpaRepository<Application, Intege
 			"opportunityMajor.major", "reviewedBy"})
 	List<Application> findAll();
 
+	// One user's own applications, for the "My applications" page.
+	@EntityGraph(attributePaths = {"opportunityMajor", "opportunityMajor.opportunity",
+			"opportunityMajor.opportunity.department", "opportunityMajor.major"})
+	List<Application> findByUser_EmailIgnoreCase(String email);
+
 	boolean existsByUser_UserIdAndOpportunityMajor_OpportunityMajorId(Integer userId, Integer opportunityMajorId);
 
 }

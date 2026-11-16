@@ -19,6 +19,9 @@
 				<a class="button button-primary" th:href="@{/opportunities/new}">Add an opportunity</a>
 			</header>
 
+			<p class="notice notice-success" th:if="${successMessage}" th:text="${successMessage}"></p>
+			<p class="notice notice-error" th:if="${errorMessage}" th:text="${errorMessage}"></p>
+
 			<p class="notice notice-empty" th:if="${#lists.isEmpty(opportunities)}">No opportunities have been added yet.</p>
 
 			<div class="table-scroll" tabindex="0" role="region" aria-label="Opportunities" th:unless="${#lists.isEmpty(opportunities)}">
@@ -32,7 +35,9 @@
 							<th>Duration (weeks)</th>
 							<th>Start Date</th>
 							<th>Application Deadline</th>
+							<th>Open To</th>
 							<th>Status</th>
+							<th>Apply</th>
 						</tr>
 					</thead>
 					<tbody>
@@ -44,7 +49,20 @@
 							<td th:text="${opportunity.durationWeeks}"></td>
 							<td class="cell-nowrap" th:text="${#temporals.format(opportunity.startDate, 'yyyy-MM-dd')}"></td>
 							<td class="cell-nowrap" th:text="${#temporals.format(opportunity.applicationDeadline, 'yyyy-MM-dd')}"></td>
+							<!--/* The majors this opportunity accepts, so a user can see whether they qualify. */-->
+							<td th:with="majorNames=${majorNamesByOpportunity[opportunity.opportunityId]}">
+								<span th:if="${majorNames != null}" th:text="${#strings.listJoin(majorNames, ', ')}"></span>
+								<span class="cell-muted" th:if="${majorNames == null}">No majors yet</span>
+							</td>
 							<td><span class="badge" th:classappend="${'badge-' + #strings.toLowerCase(opportunity.status)}" th:text="${opportunity.status}"></span></td>
+							<!--/* Only open opportunities can be applied for; anything else shows nothing. */-->
+							<td class="cell-nowrap">
+								<span class="cell-muted" th:if="${appliedOpportunityIds.contains(opportunity.opportunityId)}">Applied</span>
+								<form th:if="${opportunity.status.name() == 'OPEN' and !appliedOpportunityIds.contains(opportunity.opportunityId)}"
+										th:action="@{/opportunities/{id}/apply(id=${opportunity.opportunityId})}" method="post">
+									<button class="button button-primary button-small" type="submit">Apply</button>
+								</form>
+							</td>
 						</tr>
 					</tbody>
 				</table>

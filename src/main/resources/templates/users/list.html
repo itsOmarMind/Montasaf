@@ -34,6 +34,7 @@
 							<th>National ID</th>
 							<th>Phone</th>
 							<th>GPA</th>
+							<th>Actions</th>
 						</tr>
 					</thead>
 					<tbody>
@@ -48,6 +49,7 @@
 							<td class="cell-break" th:text="${user.nationalId}"></td>
 							<td th:text="${user.phone}"></td>
 							<td th:text="${user.gpa}"></td>
+							<td><a class="button button-secondary button-small" th:href="@{/users/update/{id}(id=${user.userId})}">Edit</a></td>
 						</tr>
 					</tbody>
 				</table>

@@ -23,4 +23,9 @@ public interface UserRepository extends JpaRepository<User, Integer> {
 
 	boolean existsByNationalId(String nationalId);
 
+	// The "AndUserIdNot" variants skip the user being edited, so saving a profile unchanged is not a duplicate.
+	boolean existsByEmailIgnoreCaseAndUserIdNot(String email, Integer userId);
+
+	boolean existsByNationalIdAndUserIdNot(String nationalId, Integer userId);
+
 }

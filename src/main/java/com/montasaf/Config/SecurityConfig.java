@@ -64,6 +64,18 @@ public class SecurityConfig {
                         .requestMatchers("/", "/login", "/register/**", "/login-required", "/access-denied").permitAll()
                         .requestMatchers("/css/**", "/images/**", "/favicon.ico", "/.well-known/**").permitAll()
 
+                        // Editing an account needs only a login; the controller checks it is your own account
+                        // (or that you are a SUPER_ADMIN). This must stay above the /users/** rule below.
+                        .requestMatchers("/users/update/**").authenticated()
+
+                        // Applying, and seeing your own applications, needs only a login. Both must stay
+                        // above the /applications rule below.
+                        .requestMatchers(HttpMethod.POST, "/opportunities/*/apply").authenticated()
+                        .requestMatchers("/applications/my").authenticated()
+
+                        // The full list shows everyone's applications, so it is for admins only.
+                        .requestMatchers(HttpMethod.GET, "/applications").hasRole("DEPARTMENT_ADMIN")
+
                         // SUPER_ADMIN only
                         .requestMatchers("/users/**").hasRole("SUPER_ADMIN")
                         .requestMatchers("/universities/new", "/majors/new", "/departments/new").hasRole("SUPER_ADMIN")

@@ -5,5 +5,4 @@ public enum UserRole {
 	USER,
 	DEPARTMENT_ADMIN,
 	SUPER_ADMIN
-
 }
