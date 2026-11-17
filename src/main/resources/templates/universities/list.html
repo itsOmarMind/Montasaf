@@ -9,11 +9,15 @@
 <body>
 	<th:block th:replace="~{fragments/layout :: header('universities')}"></th:block>
 
-	<main id="main" class="page">
+	<main id="main" class="page page-roomy">
 		<div class="container">
 			<header class="page-header">
 				<div class="page-heading">
-					<h1>Universities</h1>
+					<div class="page-title-row">
+						<h1>Universities</h1>
+						<!--/* Count beside the heading, e.g. "10 universities". */-->
+						<p class="page-count" th:text="${#lists.size(universities) + (#lists.size(universities) == 1 ? ' university' : ' universities')}">0 universities</p>
+					</div>
 					<p class="page-lead">The universities that students are enrolled in.</p>
 				</div>
 				<!--/* Only the roles SecurityConfig lets open the form see the link. */-->
@@ -22,24 +26,21 @@
 
 			<p class="notice notice-empty" th:if="${#lists.isEmpty(universities)}">No universities have been added yet.</p>
 
-			<div class="table-scroll" tabindex="0" role="region" aria-label="Universities" th:unless="${#lists.isEmpty(universities)}">
-				<table th:unless="${#lists.isEmpty(universities)}">
-					<thead>
-						<tr>
-							<th>ID</th>
-							<th>Name</th>
-							<th>City</th>
-						</tr>
-					</thead>
-					<tbody>
-						<tr th:each="university : ${universities}">
-							<td th:text="${university.universityId}"></td>
-							<td th:text="${university.name}"></td>
-							<td th:text="${university.city}"></td>
-						</tr>
-					</tbody>
-				</table>
-			</div>
+			<ul class="card-grid" aria-label="Universities" th:unless="${#lists.isEmpty(universities)}">
+				<li th:each="university : ${universities}">
+					<article class="entity-card">
+						<p class="entity-card-badge" aria-hidden="true" th:text="${#strings.substring(university.name, 0, 1)}"></p>
+						<h2 class="entity-card-title" th:text="${university.name}"></h2>
+						<p class="entity-card-meta">
+							<!--/* Location marker, drawn inline so it needs no image and no JavaScript. */-->
+							<svg class="entity-card-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+								<path fill="currentColor" d="M8 1a5 5 0 0 0-5 5c0 3.6 4.1 8.4 4.3 8.6a1 1 0 0 0 1.4 0C8.9 14.4 13 9.6 13 6a5 5 0 0 0-5-5Zm0 7a2 2 0 1 1 0-4 2 2 0 0 1 0 4Z"/>
+							</svg>
+							<span th:text="${university.city}"></span>
+						</p>
+					</article>
+				</li>
+			</ul>
 		</div>
 	</main>
 

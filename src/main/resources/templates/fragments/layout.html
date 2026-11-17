@@ -71,11 +71,47 @@
 		</th:block>
 	</th:block>
 
-	<!--/* Site footer. */-->
+	<!--/* Site footer. Every link is shown only to the roles SecurityConfig lets open it,
+	       so no visitor is offered a link that ends at login-required or access-denied. */-->
 	<footer class="site-footer" th:fragment="footer">
 		<div class="container site-footer-inner">
-			<p><span class="site-footer-name">Montasaf</span> · Hail Region Municipality</p>
-			<p>&copy; <span th:text="${#temporals.format(#temporals.createNow(), 'yyyy')}">2026</span></p>
+			<div class="site-footer-grid">
+				<div class="site-footer-brand">
+					<p class="site-footer-name">Montasaf</p>
+					<p class="site-footer-org">Hail Region Municipality</p>
+					<p class="site-footer-about">The internship platform connecting university students with municipality departments.</p>
+				</div>
+
+				<!--/* Browse: all four lists need a login, so the whole column is for logged-in visitors. */-->
+				<nav class="site-footer-column" aria-labelledby="footer-browse" sec:authorize="isAuthenticated()">
+					<h2 class="site-footer-heading" id="footer-browse">Browse</h2>
+					<ul class="site-footer-links">
+						<li><a th:href="@{/opportunities}">Opportunities</a></li>
+						<li><a th:href="@{/universities}">Universities</a></li>
+						<li><a th:href="@{/majors}">Majors</a></li>
+						<li><a th:href="@{/departments}">Departments</a></li>
+					</ul>
+				</nav>
+
+				<nav class="site-footer-column" aria-labelledby="footer-account">
+					<h2 class="site-footer-heading" id="footer-account">Account</h2>
+					<ul class="site-footer-links">
+						<th:block sec:authorize="isAnonymous()">
+							<li><a th:href="@{/login}">Log in</a></li>
+							<li><a th:href="@{/register}">Register</a></li>
+						</th:block>
+						<th:block sec:authorize="isAuthenticated()">
+							<li><a th:href="@{/applications/my}">My applications</a></li>
+							<!--/* The link needs an id, so it waits for a loaded account, exactly as the account menu does. */-->
+							<li th:if="${currentUser != null}"><a th:href="@{/users/update/{id}(id=${currentUser.userId})}">Edit profile</a></li>
+						</th:block>
+					</ul>
+				</nav>
+			</div>
+
+			<div class="site-footer-bottom">
+				<p>&copy; <span th:text="${#temporals.format(#temporals.createNow(), 'yyyy')}">2026</span> Montasaf. All rights reserved.</p>
+			</div>
 		</div>
 	</footer>
 </body>

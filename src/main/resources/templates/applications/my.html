@@ -9,11 +9,15 @@
 <body>
 	<th:block th:replace="~{fragments/layout :: header('my-applications')}"></th:block>
 
-	<main id="main" class="page">
+	<main id="main" class="page page-roomy">
 		<div class="container">
 			<header class="page-header">
 				<div class="page-heading">
-					<h1>My Applications</h1>
+					<div class="page-title-row">
+						<h1>My Applications</h1>
+						<!--/* Count beside the heading, e.g. "3 applications". */-->
+						<p class="page-count" th:text="${#lists.size(applications) + (#lists.size(applications) == 1 ? ' application' : ' applications')}">0 applications</p>
+					</div>
 					<p class="page-lead">The opportunities you have applied for, newest first.</p>
 				</div>
 				<a class="button button-primary" th:href="@{/opportunities}">Browse opportunities</a>
@@ -27,28 +31,28 @@
 			</p>
 
 			<!--/* "application" is a reserved Thymeleaf variable, so each row is named studentApplication. */-->
-			<div class="table-scroll" tabindex="0" role="region" aria-label="My applications" th:unless="${#lists.isEmpty(applications)}">
-				<table class="table-wide">
-					<thead>
-						<tr>
-							<th>Opportunity</th>
-							<th>Department</th>
-							<th>Major</th>
-							<th>Status</th>
-							<th>Applied At</th>
-						</tr>
-					</thead>
-					<tbody>
-						<tr th:each="studentApplication : ${applications}">
-							<td class="cell-break" th:text="${studentApplication.opportunityMajor.opportunity.title}"></td>
-							<td th:text="${studentApplication.opportunityMajor.opportunity.department.name}"></td>
-							<td th:text="${studentApplication.opportunityMajor.major.name}"></td>
-							<td><span class="badge" th:classappend="${'badge-' + #strings.toLowerCase(studentApplication.status)}" th:text="${studentApplication.status}"></span></td>
-							<td class="cell-nowrap" th:text="${#temporals.format(studentApplication.appliedAt, 'yyyy-MM-dd HH:mm')}"></td>
-						</tr>
-					</tbody>
-				</table>
-			</div>
+			<ul class="card-grid card-grid-2" aria-label="My applications" th:unless="${#lists.isEmpty(applications)}">
+				<li th:each="studentApplication : ${applications}">
+					<article class="entity-card">
+						<div class="entity-card-head">
+							<h2 class="entity-card-title" th:text="${studentApplication.opportunityMajor.opportunity.title}"></h2>
+							<span class="badge" th:classappend="${'badge-' + #strings.toLowerCase(studentApplication.status)}" th:text="${studentApplication.status}"></span>
+						</div>
+						<p class="entity-card-subtitle" th:text="${studentApplication.opportunityMajor.opportunity.department.name}"></p>
+
+						<dl class="detail-list">
+							<div>
+								<dt class="detail-term">Major</dt>
+								<dd class="detail-value" th:text="${studentApplication.opportunityMajor.major.name}"></dd>
+							</div>
+							<div>
+								<dt class="detail-term">Applied at</dt>
+								<dd class="detail-value" th:text="${#temporals.format(studentApplication.appliedAt, 'yyyy-MM-dd HH:mm')}"></dd>
+							</div>
+						</dl>
+					</article>
+				</li>
+			</ul>
 		</div>
 	</main>
 

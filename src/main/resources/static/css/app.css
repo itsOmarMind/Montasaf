@@ -559,28 +559,92 @@ a:hover {
 	background: var(--footer-bg);
 	color: var(--footer-text);
 	font-size: var(--text-sm);
-	margin-top: var(--space-16);
+	margin-top: var(--space-12);
 	--focus: #ffffff;
 }
 
 .site-footer-inner {
-	align-items: center;
+	padding-block: var(--space-8) var(--space-5);
+}
+
+/* One column on mobile; the columns sit side by side from the tablet width up,
+   so a guest (brand + Account) and a logged-in visitor (plus Browse) both stay even. */
+.site-footer-grid {
+	display: grid;
+	gap: var(--space-8);
+	grid-template-columns: 1fr;
+}
+
+@media (min-width: 48rem) {
+	.site-footer-grid {
+		gap: var(--space-8) var(--space-10);
+		grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+	}
+}
+
+.site-footer-brand {
 	display: flex;
-	gap: var(--space-2) var(--space-6);
-	justify-content: space-between;
-	padding-block: var(--space-6);
+	flex-direction: column;
+	gap: var(--space-1);
+	max-width: 24rem;
 }
 
 .site-footer-name {
 	color: var(--text-inverse);
+	font-size: var(--text-md);
+	font-weight: var(--weight-bold);
+	letter-spacing: -0.01em;
+}
+
+.site-footer-org {
+	color: var(--footer-text);
 	font-weight: var(--weight-semibold);
 }
 
-@media (max-width: 40rem) {
-	.site-footer-inner {
-		align-items: flex-start;
-		flex-direction: column;
-	}
+.site-footer-about {
+	color: var(--footer-text);
+	margin-top: var(--space-2);
+}
+
+.site-footer-heading {
+	color: var(--text-inverse);
+	font-size: var(--text-xs);
+	font-weight: var(--weight-bold);
+	letter-spacing: 0.08em;
+	margin-bottom: var(--space-3);
+	text-transform: uppercase;
+}
+
+.site-footer-links {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+}
+
+.site-footer-links a {
+	border-radius: var(--radius-sm);
+	color: var(--footer-text);
+	display: inline-block;
+	text-decoration: none;
+}
+
+.site-footer-links a:hover {
+	color: var(--text-inverse);
+	text-decoration: underline;
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.2em;
+}
+
+/* The footer sets --focus to white, so the ring stays visible on the dark green. */
+.site-footer-links a:focus-visible {
+	outline-offset: 3px;
+}
+
+.site-footer-bottom {
+	border-top: 1px solid rgba(255, 255, 255, 0.18);
+	color: var(--footer-text);
+	margin-top: var(--space-6);
+	padding-top: var(--space-4);
 }
 
 /* ==========================================================================
@@ -697,6 +761,79 @@ a:hover {
 	margin-top: var(--space-12);
 }
 
+/* The home page stacks its sections with one gap, whichever of them a visitor
+   is allowed to see. */
+.home-sections {
+	display: grid;
+	gap: var(--space-12);
+}
+
+.home-sections .section-group + .section-group {
+	margin-top: 0;
+}
+
+/* Compact hero, so the first section is still visible on a laptop screen. */
+.hero-compact .hero-inner {
+	padding-block: var(--space-10);
+}
+
+.hero-welcome {
+	color: var(--accent-darker);
+	font-size: var(--text-md);
+	font-weight: var(--weight-semibold);
+}
+
+/* Numbered steps, shown to guests. Same grid and gaps as the card grids. */
+.step-list {
+	display: grid;
+	gap: var(--space-5);
+	grid-template-columns: 1fr;
+}
+
+@media (min-width: 48rem) {
+	.step-list {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+.step {
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-lg);
+	box-shadow: var(--shadow-sm);
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+	height: 100%;
+	min-width: 0;
+	padding: var(--space-6);
+}
+
+.step-number {
+	align-items: center;
+	background: var(--accent);
+	border-radius: var(--radius-pill);
+	color: var(--text-inverse);
+	display: flex;
+	flex: none;
+	font-size: var(--text-md);
+	font-weight: var(--weight-bold);
+	height: 2.75rem;
+	justify-content: center;
+	line-height: 1;
+	width: 2.75rem;
+}
+
+.step-title {
+	font-size: var(--text-md);
+	font-weight: var(--weight-semibold);
+}
+
+.step-text {
+	color: var(--text-muted);
+	font-size: 0.9375rem;
+}
+
 .section-group-header {
 	border-bottom: 1px solid var(--border);
 	display: flex;
@@ -761,6 +898,280 @@ a:hover {
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	margin-top: var(--space-3);
 	padding-top: var(--space-4);
+}
+
+/* ==========================================================================
+   Entity card grid (reusable by any list page)
+   ========================================================================== */
+
+/* List pages need more air under the sticky navbar than the default page padding. */
+.page-roomy {
+	padding-top: var(--space-12);
+}
+
+.page-title-row {
+	align-items: baseline;
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2) var(--space-3);
+}
+
+.page-count {
+	background: var(--accent-tint);
+	border-radius: var(--radius-pill);
+	color: var(--accent-dark);
+	font-size: var(--text-sm);
+	font-weight: var(--weight-semibold);
+	padding: 0.125rem 0.625rem;
+	white-space: nowrap;
+}
+
+/* Mobile: 1 column. Tablet: 2. Desktop: 3. Even gaps on both axes. */
+.card-grid {
+	display: grid;
+	gap: var(--space-5);
+	grid-template-columns: 1fr;
+}
+
+@media (min-width: 40rem) {
+	.card-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 64rem) {
+	.card-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+/* height: 100% makes every card in a row match the tallest one. */
+.entity-card {
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-lg);
+	box-shadow: var(--shadow-sm);
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+	height: 100%;
+	min-width: 0;
+	padding: var(--space-6);
+	transition: border-color var(--duration) ease, box-shadow var(--duration) ease, transform var(--duration) ease;
+}
+
+.entity-card:hover {
+	border-color: var(--accent-tint-strong);
+	box-shadow: var(--shadow-lg);
+	transform: translateY(-3px);
+}
+
+.entity-card-badge {
+	align-items: center;
+	background: var(--accent);
+	border-radius: var(--radius-pill);
+	color: var(--text-inverse);
+	display: flex;
+	flex: none;
+	font-size: var(--text-md);
+	font-weight: var(--weight-bold);
+	height: 2.75rem;
+	justify-content: center;
+	line-height: 1;
+	text-transform: uppercase;
+	width: 2.75rem;
+}
+
+/* Long names such as "King Fahd University of Petroleum and Minerals" wrap
+   instead of widening the card; break-word only splits a word too long to fit. */
+.entity-card-title {
+	font-size: var(--text-md);
+	font-weight: var(--weight-semibold);
+	hyphens: auto;
+	overflow-wrap: break-word;
+}
+
+/* The meta line sits at the bottom, so the city aligns across a row of cards. */
+.entity-card-meta {
+	align-items: center;
+	color: var(--text-muted);
+	display: flex;
+	font-size: 0.9375rem;
+	gap: var(--space-2);
+	margin-top: auto;
+	min-width: 0;
+}
+
+.entity-card-icon {
+	color: var(--accent-dark);
+	flex: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.entity-card:hover {
+		transform: none;
+	}
+}
+
+/* Column-count modifiers. The base grid is 1 column, so each only needs the
+   wider breakpoints. Majors: 4 across, the cards are a single line. */
+@media (min-width: 64rem) {
+	.card-grid.card-grid-4 {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+/* Opportunities and applications: wide cards, so one column until the desktop breakpoint. */
+.card-grid.card-grid-2 {
+	grid-template-columns: 1fr;
+}
+
+@media (min-width: 64rem) {
+	.card-grid.card-grid-2 {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+/* A lighter entity card, for secondary lists such as the home page's Explore row. */
+.entity-card-sm {
+	padding: var(--space-5);
+}
+
+.entity-card-sm .entity-card-badge {
+	font-size: var(--text-base);
+	height: 2.25rem;
+	width: 2.25rem;
+}
+
+.entity-card-sm .entity-card-title {
+	font-size: var(--text-base);
+}
+
+/* Compact card: the badge sits beside the name instead of above it. */
+.entity-card-compact {
+	align-items: center;
+	flex-direction: row;
+	gap: var(--space-3);
+	padding: var(--space-4) var(--space-5);
+}
+
+/* An icon badge, sized from the badge's own font size so it matches a letter badge. */
+.entity-card-badge .icon {
+	height: 1.3em;
+	width: 1.3em;
+}
+
+.entity-card-compact .entity-card-badge {
+	font-size: var(--text-base);
+	height: 2.25rem;
+	width: 2.25rem;
+}
+
+.entity-card-compact .entity-card-title {
+	font-size: var(--text-base);
+}
+
+/* Title with something aligned to its right, such as a status badge. */
+.entity-card-head {
+	align-items: flex-start;
+	display: flex;
+	gap: var(--space-3);
+	justify-content: space-between;
+}
+
+.entity-card-head .entity-card-title {
+	min-width: 0;
+}
+
+.entity-card-head .badge {
+	flex: none;
+}
+
+.entity-card-subtitle {
+	color: var(--accent-dark);
+	font-size: 0.9375rem;
+	font-weight: var(--weight-semibold);
+}
+
+.entity-card-text {
+	color: var(--text-muted);
+	font-size: 0.9375rem;
+}
+
+/* Keeps cards even when descriptions differ in length. */
+.text-clamp-3 {
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
+	display: -webkit-box;
+	line-clamp: 3;
+	overflow: hidden;
+}
+
+/* Labelled details (location, duration, dates). Wraps to one column on narrow cards. */
+.detail-list {
+	display: grid;
+	gap: var(--space-3) var(--space-4);
+	grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+	margin: 0;
+}
+
+.detail-list dd {
+	margin: 0;
+}
+
+.detail-term {
+	color: var(--text-muted);
+	font-size: var(--text-xs);
+	font-weight: var(--weight-semibold);
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.detail-value {
+	font-size: 0.9375rem;
+	margin-top: var(--space-1);
+}
+
+/* Small chips, used for the majors an opportunity is open to. */
+.chip-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2);
+}
+
+.chip {
+	background: var(--accent-tint);
+	border-radius: var(--radius-pill);
+	color: var(--accent-darker);
+	font-size: var(--text-xs);
+	font-weight: var(--weight-semibold);
+	padding: 0.125rem 0.625rem;
+}
+
+.chip-muted {
+	background: var(--neutral-tint);
+	color: var(--text-muted);
+}
+
+/* Action area pinned to the bottom of the card, so buttons line up across a row. */
+.entity-card-footer {
+	align-items: center;
+	border-top: 1px solid var(--border);
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-3);
+	margin-top: auto;
+	padding-top: var(--space-4);
+}
+
+.entity-card-footer form {
+	margin: 0;
+}
+
+.entity-card-note {
+	color: var(--text-muted);
+	font-size: 0.9375rem;
+	font-weight: var(--weight-semibold);
 }
 
 /* ==========================================================================
@@ -1124,6 +1535,10 @@ tbody tr:hover {
 @media (max-width: 40rem) {
 	.page {
 		padding-top: var(--space-6);
+	}
+
+	.page-roomy {
+		padding-top: var(--space-8);
 	}
 
 	.card {

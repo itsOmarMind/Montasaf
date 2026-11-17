@@ -4,106 +4,245 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Montasaf | Hail Region Municipality Internships</title>
-	<link rel="stylesheet" th:href="@{/css/app.css(v=20261114)}">
+	<link rel="stylesheet" th:href="@{/css/app.css(v=20261116)}">
 </head>
 <body>
 	<th:block th:replace="~{fragments/layout :: header('home')}"></th:block>
 
 	<main id="main">
-		<section class="hero" aria-labelledby="hero-title">
+		<!--/* 1. Hero. Guests are pointed at registration; everyone else at their own work. */-->
+		<section class="hero hero-compact" aria-labelledby="hero-title">
 			<div class="container hero-inner">
 				<p class="hero-eyebrow">Hail Region Municipality</p>
 				<h1 id="hero-title">Montasaf</h1>
 				<p class="hero-lead">The internship platform connecting university students with training opportunities across municipality departments.</p>
-				<div class="actions">
-					<a class="button button-primary" th:href="@{/opportunities}">View opportunities</a>
-				</div>
+
+				<th:block sec:authorize="isAnonymous()">
+					<div class="actions">
+						<a class="button button-primary" th:href="@{/register}">Register</a>
+						<a class="button button-secondary" th:href="@{/login}">Log in</a>
+					</div>
+				</th:block>
+
+				<th:block sec:authorize="isAuthenticated()">
+					<!--/* currentUser comes from CurrentUserAdvice and can be null, exactly as the header handles it. */-->
+					<p class="hero-welcome">Welcome back, <span th:text="${currentUser != null} ? ${currentUser.fullName} : ${#authentication.name}">Student</span></p>
+					<div class="actions">
+						<a class="button button-primary" th:href="@{/opportunities}">Browse opportunities</a>
+						<a class="button button-secondary" th:href="@{/applications/my}">My applications</a>
+					</div>
+				</th:block>
 			</div>
 		</section>
 
-		<div class="container page">
-			<section class="section-group" aria-labelledby="group-students">
+		<div class="container page home-sections">
+			<!--/* 2. How it works. Guests only: it explains the three steps up to a first application. */-->
+			<section class="section-group" aria-labelledby="group-how" sec:authorize="isAnonymous()">
 				<div class="section-group-header">
-					<h2 id="group-students">Students</h2>
-					<p>The universities and majors students belong to, and their applications.</p>
+					<h2 id="group-how">How it works</h2>
+					<p>Three steps, from registering to tracking your application.</p>
 				</div>
-				<!--/* Each card and link is shown only to the roles SecurityConfig lets open it. */-->
-				<ul class="section-grid">
+				<ol class="step-list">
+					<li class="step">
+						<p class="step-number" aria-hidden="true">1</p>
+						<h3 class="step-title">Create an account</h3>
+						<p class="step-text">Register with your university, major, and student number.</p>
+					</li>
+					<li class="step">
+						<p class="step-number" aria-hidden="true">2</p>
+						<h3 class="step-title">Browse opportunities</h3>
+						<p class="step-text">See the internships open to your major, with location, duration, and deadline.</p>
+					</li>
+					<li class="step">
+						<p class="step-number" aria-hidden="true">3</p>
+						<h3 class="step-title">Apply and track</h3>
+						<p class="step-text">Apply in one click and follow the status of every application.</p>
+					</li>
+				</ol>
+			</section>
+
+			<!--/* 3. Quick actions. Every link here needs only a login, as SecurityConfig has it. */-->
+			<section class="section-group" aria-labelledby="group-actions" sec:authorize="isAuthenticated()">
+				<div class="section-group-header">
+					<h2 id="group-actions">Get started</h2>
+					<p>Find an internship and follow your applications.</p>
+				</div>
+				<ul class="card-grid">
 					<li>
-						<article class="section-card">
-							<h3>Universities</h3>
-							<p>The universities that students are enrolled in.</p>
-							<div class="section-card-links">
-								<a class="button button-primary button-small" th:href="@{/universities}">View universities</a>
-								<a class="button button-secondary button-small" sec:authorize="hasRole('SUPER_ADMIN')" th:href="@{/universities/new}">Add a university</a>
+						<article class="entity-card">
+							<p class="entity-card-badge">
+								<svg th:replace="~{fragments/icons :: appIcon('Opportunities')}"></svg>
+							</p>
+							<h3 class="entity-card-title">Opportunities</h3>
+							<p class="entity-card-text">Internships offered by municipality departments.</p>
+							<div class="entity-card-footer">
+								<a class="button button-secondary button-small" th:href="@{/opportunities}">Browse opportunities</a>
 							</div>
 						</article>
 					</li>
 					<li>
-						<article class="section-card">
-							<h3>Majors</h3>
-							<p>Fields of study used to match students with opportunities.</p>
-							<div class="section-card-links">
-								<a class="button button-primary button-small" th:href="@{/majors}">View majors</a>
-								<a class="button button-secondary button-small" sec:authorize="hasRole('SUPER_ADMIN')" th:href="@{/majors/new}">Add a major</a>
+						<article class="entity-card">
+							<p class="entity-card-badge">
+								<svg th:replace="~{fragments/icons :: appIcon('Applications')}"></svg>
+							</p>
+							<h3 class="entity-card-title">My applications</h3>
+							<p class="entity-card-text">The opportunities you applied for and their review status.</p>
+							<div class="entity-card-footer">
+								<a class="button button-secondary button-small" th:href="@{/applications/my}">View my applications</a>
 							</div>
 						</article>
 					</li>
-					<li>
-						<article class="section-card">
-							<h3>Applications</h3>
-							<p>The opportunities you have applied for and their review status.</p>
-							<div class="section-card-links">
-								<a class="button button-primary button-small" th:href="@{/applications/my}">My applications</a>
-								<a class="button button-secondary button-small" sec:authorize="hasRole('DEPARTMENT_ADMIN')" th:href="@{/applications}">All applications</a>
+					<!--/* /users/update/** needs only a login, but the link needs an id, so it waits for a loaded account. */-->
+					<li th:if="${currentUser != null}">
+						<article class="entity-card">
+							<p class="entity-card-badge">
+								<svg th:replace="~{fragments/icons :: appIcon('Profile')}"></svg>
+							</p>
+							<h3 class="entity-card-title">Edit profile</h3>
+							<p class="entity-card-text">Keep your contact details, major, and GPA up to date.</p>
+							<div class="entity-card-footer">
+								<a class="button button-secondary button-small" th:href="@{/users/update/{id}(id=${currentUser.userId})}">Edit profile</a>
 							</div>
 						</article>
 					</li>
 				</ul>
 			</section>
 
-			<section class="section-group" aria-labelledby="group-municipality">
+			<!--/* 4. Explore. These three lists need a login, so guests are not shown links they cannot open. */-->
+			<section class="section-group" aria-labelledby="group-explore" sec:authorize="isAuthenticated()">
 				<div class="section-group-header">
-					<h2 id="group-municipality">Municipality</h2>
-					<p>Departments, their administrators, and the internship opportunities they offer.</p>
+					<h2 id="group-explore">Browse</h2>
+					<p>Universities, majors, and municipality departments on the platform.</p>
 				</div>
-				<ul class="section-grid">
+				<ul class="card-grid">
 					<li>
-						<article class="section-card">
-							<h3>Departments</h3>
-							<p>Municipality departments that host interns.</p>
-							<div class="section-card-links">
-								<a class="button button-primary button-small" th:href="@{/departments}">View departments</a>
-								<a class="button button-secondary button-small" sec:authorize="hasRole('SUPER_ADMIN')" th:href="@{/departments/new}">Add a department</a>
-							</div>
-						</article>
-					</li>
-					<li sec:authorize="hasRole('SUPER_ADMIN')">
-						<article class="section-card">
-							<h3>Users</h3>
-							<p>Everyone with an account: users, department admins, and super admins.</p>
-							<div class="section-card-links">
-								<a class="button button-primary button-small" th:href="@{/users}">View users</a>
+						<article class="entity-card entity-card-sm">
+							<p class="entity-card-badge">
+								<svg th:replace="~{fragments/icons :: appIcon('Universities')}"></svg>
+							</p>
+							<h3 class="entity-card-title">Universities</h3>
+							<p class="entity-card-text">The universities that students are enrolled in.</p>
+							<div class="entity-card-footer">
+								<a class="button button-secondary button-small" th:href="@{/universities}">View universities</a>
 							</div>
 						</article>
 					</li>
 					<li>
-						<article class="section-card">
-							<h3>Opportunities</h3>
-							<p>Internship opportunities with location, duration, and deadlines.</p>
-							<div class="section-card-links">
-								<a class="button button-primary button-small" th:href="@{/opportunities}">View opportunities</a>
-								<a class="button button-secondary button-small" sec:authorize="hasRole('DEPARTMENT_ADMIN')" th:href="@{/opportunities/new}">Add an opportunity</a>
+						<article class="entity-card entity-card-sm">
+							<p class="entity-card-badge">
+								<svg th:replace="~{fragments/icons :: appIcon('Majors')}"></svg>
+							</p>
+							<h3 class="entity-card-title">Majors</h3>
+							<p class="entity-card-text">Fields of study used to match students with opportunities.</p>
+							<div class="entity-card-footer">
+								<a class="button button-secondary button-small" th:href="@{/majors}">View majors</a>
+							</div>
+						</article>
+					</li>
+					<li>
+						<article class="entity-card entity-card-sm">
+							<p class="entity-card-badge">
+								<svg th:replace="~{fragments/icons :: appIcon('Departments')}"></svg>
+							</p>
+							<h3 class="entity-card-title">Departments</h3>
+							<p class="entity-card-text">Municipality departments that host interns.</p>
+							<div class="entity-card-footer">
+								<a class="button button-secondary button-small" th:href="@{/departments}">View departments</a>
+							</div>
+						</article>
+					</li>
+				</ul>
+			</section>
+
+			<!--/* 5. Management. The section needs DEPARTMENT_ADMIN; each card repeats the rule
+			       SecurityConfig applies to its own link, so nothing here can reach access-denied. */-->
+			<section class="section-group" aria-labelledby="group-management" sec:authorize="hasRole('DEPARTMENT_ADMIN')">
+				<div class="section-group-header">
+					<h2 id="group-management">Management</h2>
+					<p>Publish opportunities, set the majors they accept, and review applications.</p>
+				</div>
+				<ul class="card-grid">
+					<li sec:authorize="hasRole('DEPARTMENT_ADMIN')">
+						<article class="entity-card entity-card-sm">
+							<p class="entity-card-badge">
+								<svg th:replace="~{fragments/icons :: appIcon('New opportunity')}"></svg>
+							</p>
+							<h3 class="entity-card-title">Add an opportunity</h3>
+							<p class="entity-card-text">Publish a new internship for your department.</p>
+							<div class="entity-card-footer">
+								<a class="button button-secondary button-small" th:href="@{/opportunities/new}">Add an opportunity</a>
 							</div>
 						</article>
 					</li>
 					<li sec:authorize="hasRole('DEPARTMENT_ADMIN')">
-						<article class="section-card">
-							<h3>Opportunity Majors</h3>
-							<p>The majors each opportunity is open to and their seat counts.</p>
-							<div class="section-card-links">
-								<a class="button button-primary button-small" th:href="@{/opportunity-majors}">View opportunity majors</a>
-								<a class="button button-secondary button-small" th:href="@{/opportunity-majors/new}">Add an opportunity major</a>
+						<article class="entity-card entity-card-sm">
+							<p class="entity-card-badge">
+								<svg th:replace="~{fragments/icons :: appIcon('Opportunity majors')}"></svg>
+							</p>
+							<h3 class="entity-card-title">Opportunity majors</h3>
+							<p class="entity-card-text">The majors each opportunity is open to and their seat counts.</p>
+							<div class="entity-card-footer">
+								<a class="button button-secondary button-small" th:href="@{/opportunity-majors}">View opportunity majors</a>
+							</div>
+						</article>
+					</li>
+					<li sec:authorize="hasRole('DEPARTMENT_ADMIN')">
+						<article class="entity-card entity-card-sm">
+							<p class="entity-card-badge">
+								<svg th:replace="~{fragments/icons :: appIcon('All applications')}"></svg>
+							</p>
+							<h3 class="entity-card-title">All applications</h3>
+							<p class="entity-card-text">Every student application, for review.</p>
+							<div class="entity-card-footer">
+								<a class="button button-secondary button-small" th:href="@{/applications}">View all applications</a>
+							</div>
+						</article>
+					</li>
+					<li sec:authorize="hasRole('SUPER_ADMIN')">
+						<article class="entity-card entity-card-sm">
+							<p class="entity-card-badge">
+								<svg th:replace="~{fragments/icons :: appIcon('Users')}"></svg>
+							</p>
+							<h3 class="entity-card-title">Users</h3>
+							<p class="entity-card-text">Everyone with an account: users, department admins, and super admins.</p>
+							<div class="entity-card-footer">
+								<a class="button button-secondary button-small" th:href="@{/users}">View users</a>
+							</div>
+						</article>
+					</li>
+					<li sec:authorize="hasRole('SUPER_ADMIN')">
+						<article class="entity-card entity-card-sm">
+							<p class="entity-card-badge">
+								<svg th:replace="~{fragments/icons :: appIcon('New university')}"></svg>
+							</p>
+							<h3 class="entity-card-title">Add a university</h3>
+							<p class="entity-card-text">Add a university students can enrol from.</p>
+							<div class="entity-card-footer">
+								<a class="button button-secondary button-small" th:href="@{/universities/new}">Add a university</a>
+							</div>
+						</article>
+					</li>
+					<li sec:authorize="hasRole('SUPER_ADMIN')">
+						<article class="entity-card entity-card-sm">
+							<p class="entity-card-badge">
+								<svg th:replace="~{fragments/icons :: appIcon('New major')}"></svg>
+							</p>
+							<h3 class="entity-card-title">Add a major</h3>
+							<p class="entity-card-text">Add a field of study opportunities can be matched to.</p>
+							<div class="entity-card-footer">
+								<a class="button button-secondary button-small" th:href="@{/majors/new}">Add a major</a>
+							</div>
+						</article>
+					</li>
+					<li sec:authorize="hasRole('SUPER_ADMIN')">
+						<article class="entity-card entity-card-sm">
+							<p class="entity-card-badge">
+								<svg th:replace="~{fragments/icons :: appIcon('New department')}"></svg>
+							</p>
+							<h3 class="entity-card-title">Add a department</h3>
+							<p class="entity-card-text">Add a municipality department that hosts interns.</p>
+							<div class="entity-card-footer">
+								<a class="button button-secondary button-small" th:href="@{/departments/new}">Add a department</a>
 							</div>
 						</article>
 					</li>

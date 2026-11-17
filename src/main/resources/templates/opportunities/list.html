@@ -9,11 +9,15 @@
 <body>
 	<th:block th:replace="~{fragments/layout :: header('opportunities')}"></th:block>
 
-	<main id="main" class="page">
+	<main id="main" class="page page-roomy">
 		<div class="container">
 			<header class="page-header">
 				<div class="page-heading">
-					<h1>Opportunities</h1>
+					<div class="page-title-row">
+						<h1>Opportunities</h1>
+						<!--/* Count beside the heading, e.g. "6 opportunities". */-->
+						<p class="page-count" th:text="${#lists.size(opportunities) + (#lists.size(opportunities) == 1 ? ' opportunity' : ' opportunities')}">0 opportunities</p>
+					</div>
 					<p class="page-lead">Internship opportunities offered by municipality departments.</p>
 				</div>
 				<!--/* Only the roles SecurityConfig lets open the form see the link. */-->
@@ -25,49 +29,59 @@
 
 			<p class="notice notice-empty" th:if="${#lists.isEmpty(opportunities)}">No opportunities have been added yet.</p>
 
-			<div class="table-scroll" tabindex="0" role="region" aria-label="Opportunities" th:unless="${#lists.isEmpty(opportunities)}">
-				<table class="table-wide" th:unless="${#lists.isEmpty(opportunities)}">
-					<thead>
-						<tr>
-							<th>Title</th>
-							<th>Department</th>
-							<th>Created By</th>
-							<th>Location</th>
-							<th>Duration (weeks)</th>
-							<th>Start Date</th>
-							<th>Application Deadline</th>
-							<th>Open To</th>
-							<th>Status</th>
-							<th>Apply</th>
-						</tr>
-					</thead>
-					<tbody>
-						<tr th:each="opportunity : ${opportunities}">
-							<td class="cell-break" th:text="${opportunity.title}"></td>
-							<td th:text="${opportunity.department.name}"></td>
-							<td th:text="${opportunity.createdBy.fullName}"></td>
-							<td th:text="${opportunity.location}"></td>
-							<td th:text="${opportunity.durationWeeks}"></td>
-							<td class="cell-nowrap" th:text="${#temporals.format(opportunity.startDate, 'yyyy-MM-dd')}"></td>
-							<td class="cell-nowrap" th:text="${#temporals.format(opportunity.applicationDeadline, 'yyyy-MM-dd')}"></td>
-							<!--/* The majors this opportunity accepts, so a user can see whether they qualify. */-->
-							<td th:with="majorNames=${majorNamesByOpportunity[opportunity.opportunityId]}">
-								<span th:if="${majorNames != null}" th:text="${#strings.listJoin(majorNames, ', ')}"></span>
-								<span class="cell-muted" th:if="${majorNames == null}">No majors yet</span>
-							</td>
-							<td><span class="badge" th:classappend="${'badge-' + #strings.toLowerCase(opportunity.status)}" th:text="${opportunity.status}"></span></td>
-							<!--/* Only open opportunities can be applied for; anything else shows nothing. */-->
-							<td class="cell-nowrap">
-								<span class="cell-muted" th:if="${appliedOpportunityIds.contains(opportunity.opportunityId)}">Applied</span>
-								<form th:if="${opportunity.status.name() == 'OPEN' and !appliedOpportunityIds.contains(opportunity.opportunityId)}"
-										th:action="@{/opportunities/{id}/apply(id=${opportunity.opportunityId})}" method="post">
-									<button class="button button-primary button-small" type="submit">Apply</button>
-								</form>
-							</td>
-						</tr>
-					</tbody>
-				</table>
-			</div>
+			<ul class="card-grid card-grid-2" aria-label="Opportunities" th:unless="${#lists.isEmpty(opportunities)}">
+				<li th:each="opportunity : ${opportunities}">
+					<article class="entity-card">
+						<div class="entity-card-head">
+							<h2 class="entity-card-title" th:text="${opportunity.title}"></h2>
+							<span class="badge" th:classappend="${'badge-' + #strings.toLowerCase(opportunity.status)}" th:text="${opportunity.status}"></span>
+						</div>
+						<p class="entity-card-subtitle" th:text="${opportunity.department.name}"></p>
+						<p class="entity-card-text text-clamp-3" th:text="${opportunity.description}"></p>
+
+						<dl class="detail-list">
+							<div>
+								<dt class="detail-term">Location</dt>
+								<dd class="detail-value" th:text="${opportunity.location}"></dd>
+							</div>
+							<div>
+								<dt class="detail-term">Duration</dt>
+								<dd class="detail-value"><span th:text="${opportunity.durationWeeks}"></span> weeks</dd>
+							</div>
+							<div>
+								<dt class="detail-term">Start date</dt>
+								<dd class="detail-value" th:text="${#temporals.format(opportunity.startDate, 'yyyy-MM-dd')}"></dd>
+							</div>
+							<div>
+								<dt class="detail-term">Deadline</dt>
+								<dd class="detail-value" th:text="${#temporals.format(opportunity.applicationDeadline, 'yyyy-MM-dd')}"></dd>
+							</div>
+							<div>
+								<dt class="detail-term">Posted by</dt>
+								<dd class="detail-value" th:text="${opportunity.createdBy.fullName}"></dd>
+							</div>
+						</dl>
+
+						<!--/* The majors this opportunity accepts, so a user can see whether they qualify. */-->
+						<div th:with="majorNames=${majorNamesByOpportunity[opportunity.opportunityId]}">
+							<p class="detail-term">Open to</p>
+							<ul class="chip-list" th:if="${majorNames != null}">
+								<li class="chip" th:each="majorName : ${majorNames}" th:text="${majorName}"></li>
+							</ul>
+							<p class="chip chip-muted" th:if="${majorNames == null}">No majors yet</p>
+						</div>
+
+						<!--/* Only open opportunities can be applied for; anything else shows nothing. */-->
+						<div class="entity-card-footer" th:if="${opportunity.status.name() == 'OPEN' or appliedOpportunityIds.contains(opportunity.opportunityId)}">
+							<span class="entity-card-note" th:if="${appliedOpportunityIds.contains(opportunity.opportunityId)}">Applied</span>
+							<form th:if="${opportunity.status.name() == 'OPEN' and !appliedOpportunityIds.contains(opportunity.opportunityId)}"
+									th:action="@{/opportunities/{id}/apply(id=${opportunity.opportunityId})}" method="post">
+								<button class="button button-primary button-small" type="submit">Apply</button>
+							</form>
+						</div>
+					</article>
+				</li>
+			</ul>
 		</div>
 	</main>
 

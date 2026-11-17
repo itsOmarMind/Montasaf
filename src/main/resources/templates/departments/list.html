@@ -9,11 +9,15 @@
 <body>
 	<th:block th:replace="~{fragments/layout :: header('departments')}"></th:block>
 
-	<main id="main" class="page">
+	<main id="main" class="page page-roomy">
 		<div class="container">
 			<header class="page-header">
 				<div class="page-heading">
-					<h1>Departments</h1>
+					<div class="page-title-row">
+						<h1>Departments</h1>
+						<!--/* Count beside the heading, e.g. "8 departments". */-->
+						<p class="page-count" th:text="${#lists.size(departments) + (#lists.size(departments) == 1 ? ' department' : ' departments')}">0 departments</p>
+					</div>
 					<p class="page-lead">Municipality departments that host interns.</p>
 				</div>
 				<!--/* Only the roles SecurityConfig lets open the form see the link. */-->
@@ -22,22 +26,18 @@
 
 			<p class="notice notice-empty" th:if="${#lists.isEmpty(departments)}">No departments have been added yet.</p>
 
-			<div class="table-scroll" tabindex="0" role="region" aria-label="Departments" th:unless="${#lists.isEmpty(departments)}">
-				<table th:unless="${#lists.isEmpty(departments)}">
-					<thead>
-						<tr>
-							<th>Name</th>
-							<th>Description</th>
-						</tr>
-					</thead>
-					<tbody>
-						<tr th:each="department : ${departments}">
-							<td th:text="${department.name}"></td>
-							<td class="cell-break" th:text="${department.description}"></td>
-						</tr>
-					</tbody>
-				</table>
-			</div>
+			<ul class="card-grid" aria-label="Departments" th:unless="${#lists.isEmpty(departments)}">
+				<li th:each="department : ${departments}">
+					<article class="entity-card">
+							<!--/* An icon for this department, or its first letter when it has none yet. */-->
+						<p class="entity-card-badge">
+							<svg th:replace="~{fragments/icons :: icon(${department.name})}"></svg>
+						</p>
+						<h2 class="entity-card-title" th:text="${department.name}"></h2>
+						<p class="entity-card-text text-clamp-3" th:text="${department.description}"></p>
+					</article>
+				</li>
+			</ul>
 		</div>
 	</main>
 

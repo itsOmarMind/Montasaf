@@ -9,11 +9,15 @@
 <body>
 	<th:block th:replace="~{fragments/layout :: header('majors')}"></th:block>
 
-	<main id="main" class="page">
+	<main id="main" class="page page-roomy">
 		<div class="container">
 			<header class="page-header">
 				<div class="page-heading">
-					<h1>Majors</h1>
+					<div class="page-title-row">
+						<h1>Majors</h1>
+						<!--/* Count beside the heading, e.g. "37 majors". */-->
+						<p class="page-count" th:text="${#lists.size(majors) + (#lists.size(majors) == 1 ? ' major' : ' majors')}">0 majors</p>
+					</div>
 					<p class="page-lead">Fields of study used to match students with opportunities.</p>
 				</div>
 				<!--/* Only the roles SecurityConfig lets open the form see the link. */-->
@@ -22,22 +26,17 @@
 
 			<p class="notice notice-empty" th:if="${#lists.isEmpty(majors)}">No majors have been added yet.</p>
 
-			<div class="table-scroll" tabindex="0" role="region" aria-label="Majors" th:unless="${#lists.isEmpty(majors)}">
-				<table th:unless="${#lists.isEmpty(majors)}">
-					<thead>
-						<tr>
-							<th>ID</th>
-							<th>Name</th>
-						</tr>
-					</thead>
-					<tbody>
-						<tr th:each="major : ${majors}">
-							<td th:text="${major.majorId}"></td>
-							<td th:text="${major.name}"></td>
-						</tr>
-					</tbody>
-				</table>
-			</div>
+			<ul class="card-grid card-grid-4" aria-label="Majors" th:unless="${#lists.isEmpty(majors)}">
+				<li th:each="major : ${majors}">
+					<article class="entity-card entity-card-compact">
+							<!--/* An icon for this major, or its first letter when it has none yet. */-->
+						<p class="entity-card-badge">
+							<svg th:replace="~{fragments/icons :: icon(${major.name})}"></svg>
+						</p>
+						<h2 class="entity-card-title" th:text="${major.name}"></h2>
+					</article>
+				</li>
+			</ul>
 		</div>
 	</main>
 
