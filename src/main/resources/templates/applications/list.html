@@ -22,12 +22,18 @@
 				</div>
 			</header>
 
+			<p class="notice notice-success" th:if="${successMessage}" th:text="${successMessage}"></p>
+			<p class="notice notice-error" th:if="${errorMessage}" th:text="${errorMessage}"></p>
+
 			<p class="notice notice-empty" th:if="${#lists.isEmpty(applications)}">No applications have been submitted yet.</p>
 
 			<!--/* "application" is a reserved Thymeleaf variable, so each row is named studentApplication.
 			       Same card layout as applications/my.html, with the student in place of the department. */-->
 			<ul class="card-grid card-grid-2" aria-label="Applications" th:unless="${#lists.isEmpty(applications)}">
-				<li th:each="studentApplication : ${applications}">
+				<li th:each="studentApplication : ${applications}"
+						th:with="major=${studentApplication.opportunityMajor},
+						         accepted=${acceptedCounts.getOrDefault(studentApplication.opportunityMajor.opportunityMajorId, 0)},
+						         seatsFull=${acceptedCounts.getOrDefault(studentApplication.opportunityMajor.opportunityMajorId, 0) >= studentApplication.opportunityMajor.seatsCount}">
 					<article class="entity-card">
 						<div class="entity-card-head">
 							<h2 class="entity-card-title" th:text="${studentApplication.user.fullName}"></h2>
@@ -50,12 +56,42 @@
 								<dt class="detail-term">Applied at</dt>
 								<dd class="detail-value" th:text="${#temporals.format(studentApplication.appliedAt, 'yyyy-MM-dd HH:mm')}"></dd>
 							</div>
+							<!--/* The filled seats come from one grouped count for the whole page, not a query per card. */-->
 							<div>
-								<dt class="detail-term">Reviewed by</dt>
-								<dd class="detail-value" th:if="${studentApplication.reviewedBy != null}" th:text="${studentApplication.reviewedBy.fullName}"></dd>
-								<dd class="detail-value detail-value-muted" th:unless="${studentApplication.reviewedBy != null}">Not reviewed</dd>
+								<dt class="detail-term">Seats</dt>
+								<dd class="detail-value" th:text="${accepted + ' of ' + major.seatsCount + ' seats filled'}"></dd>
 							</div>
 						</dl>
+
+						<!--/* One form for both buttons, so the note is sent with whichever is pressed, and
+						       th:action adds the CSRF token. The services check the department and the
+						       status again, so a POST sent by hand gets no further. */-->
+						<form th:if="${studentApplication.status.name() == 'PENDING'}"
+								th:action="@{/applications/{id}/accept(id=${studentApplication.applicationId})}" method="post">
+							<div class="field">
+								<label th:for="${'adminNotes-' + studentApplication.applicationId}">Note to the student <span class="hint">(optional)</span></label>
+								<textarea th:id="${'adminNotes-' + studentApplication.applicationId}" name="adminNotes"
+										rows="2" maxlength="500"
+										placeholder="A short note the student will see with the decision."></textarea>
+							</div>
+							<div class="entity-card-footer">
+								<button class="button button-primary button-small" type="submit"
+										th:unless="${seatsFull}">Accept</button>
+								<p class="entity-card-note" th:if="${seatsFull}">All seats filled</p>
+								<button class="button button-danger button-small" type="submit"
+										th:formaction="@{/applications/{id}/reject(id=${studentApplication.applicationId})}">Reject</button>
+							</div>
+						</form>
+
+						<!--/* A reviewed application shows the outcome instead of the buttons. */-->
+						<div class="entity-card-footer" th:unless="${studentApplication.status.name() == 'PENDING'}">
+							<p class="entity-card-note" th:if="${studentApplication.reviewedBy != null}"
+									th:text="${'Reviewed by ' + studentApplication.reviewedBy.fullName
+									           + ' on ' + #temporals.format(studentApplication.reviewedAt, 'yyyy-MM-dd HH:mm')}"></p>
+							<p class="entity-card-note" th:unless="${studentApplication.reviewedBy != null}">Reviewed</p>
+							<p class="entity-card-text" th:if="${!#strings.isEmpty(studentApplication.adminNotes)}"
+									th:text="${studentApplication.adminNotes}"></p>
+						</div>
 					</article>
 				</li>
 			</ul>

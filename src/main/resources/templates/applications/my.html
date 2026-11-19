@@ -49,7 +49,18 @@
 								<dt class="detail-term">Applied at</dt>
 								<dd class="detail-value" th:text="${#temporals.format(studentApplication.appliedAt, 'yyyy-MM-dd HH:mm')}"></dd>
 							</div>
+							<!--/* Only once an admin has decided, so a pending card is not padded with empty rows. */-->
+							<div th:if="${studentApplication.reviewedAt != null}">
+								<dt class="detail-term">Reviewed at</dt>
+								<dd class="detail-value" th:text="${#temporals.format(studentApplication.reviewedAt, 'yyyy-MM-dd HH:mm')}"></dd>
+							</div>
 						</dl>
+
+						<!--/* The admin's note, so the outcome comes with a reason. */-->
+						<div class="entity-card-footer" th:if="${!#strings.isEmpty(studentApplication.adminNotes)}">
+							<p class="entity-card-note">Note from the department</p>
+							<p class="entity-card-text" th:text="${studentApplication.adminNotes}"></p>
+						</div>
 					</article>
 				</li>
 			</ul>

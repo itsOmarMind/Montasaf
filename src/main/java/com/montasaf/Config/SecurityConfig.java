@@ -76,6 +76,11 @@ public class SecurityConfig {
                         // The full list shows everyone's applications, so it is for admins only.
                         .requestMatchers(HttpMethod.GET, "/applications").hasRole("DEPARTMENT_ADMIN")
 
+                        /* Reviewing is for admins too. The services also check that the application
+                          belongs to the reviewer's own department. */
+                        .requestMatchers(HttpMethod.POST, "/applications/*/accept", "/applications/*/reject")
+                        .hasRole("DEPARTMENT_ADMIN")
+
                         // SUPER_ADMIN only
                         .requestMatchers("/users/**").hasRole("SUPER_ADMIN")
                         .requestMatchers("/universities/new", "/majors/new", "/departments/new").hasRole("SUPER_ADMIN")
