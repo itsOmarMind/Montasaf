@@ -19,7 +19,7 @@ public class RejectApplicationService {
 		Application application = reviewApplicationGuard.loadApplication(applicationId);
 		User reviewer = reviewApplicationGuard.loadReviewer(reviewerEmail);
 
-		reviewApplicationGuard.checkReviewAllowed(application, reviewer);
+		reviewApplicationGuard.checkReviewAllowed(application);
 		String notes = reviewApplicationGuard.normalizeNotes(adminNotes);
 
 		return reviewApplicationGuard.applyReview(application, reviewer, ApplicationStatus.REJECTED, notes);

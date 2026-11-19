@@ -22,7 +22,7 @@ public class AcceptApplicationService {
 		Application application = reviewApplicationGuard.loadApplication(applicationId);
 		User reviewer = reviewApplicationGuard.loadReviewer(reviewerEmail);
 
-		reviewApplicationGuard.checkReviewAllowed(application, reviewer);
+		reviewApplicationGuard.checkReviewAllowed(application);
 		String notes = reviewApplicationGuard.normalizeNotes(adminNotes);
 
 		/* A seat can only be given away once, so the accepted applications for this major are counted

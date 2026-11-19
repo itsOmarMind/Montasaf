@@ -25,14 +25,14 @@ public class FindAllApplicationsController {
 	private final RejectApplicationService rejectApplicationService;
 
 	@GetMapping
-	public String list(Authentication authentication, Model model) {
-		model.addAttribute("applications", findAllApplicationsService.findVisibleTo(authentication.getName()));
+	public String list(Model model) {
+		model.addAttribute("applications", findAllApplicationsService.findAll());
 		model.addAttribute("acceptedCounts", findAllApplicationsService.findAcceptedCounts());
 		return "applications/list";
 	}
 
-	/* The reviewer is taken from the login, never from the request. The service repeats the department
-	  and status checks, so a POST sent by hand gets no further than one sent from the page. */
+	/* The reviewer is taken from the login, never from the request. The service repeats the status
+	  check, so a POST sent by hand gets no further than one sent from the page. */
 	@PostMapping("/{id}/accept")
 	public String accept(@PathVariable Integer id,
 			@RequestParam(required = false) String adminNotes,

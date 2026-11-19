@@ -17,11 +17,6 @@ public interface ApplicationRepository extends JpaRepository<Application, Intege
 			"opportunityMajor.opportunity.department", "opportunityMajor.major", "reviewedBy"})
 	List<Application> findAll();
 
-	// The same list narrowed to one department, for a department admin.
-	@EntityGraph(attributePaths = {"user", "user.university", "opportunityMajor", "opportunityMajor.opportunity",
-			"opportunityMajor.opportunity.department", "opportunityMajor.major", "reviewedBy"})
-	List<Application> findByOpportunityMajor_Opportunity_Department_DepartmentId(Integer departmentId);
-
 	// One user's own applications, for the "My applications" page.
 	@EntityGraph(attributePaths = {"opportunityMajor", "opportunityMajor.opportunity",
 			"opportunityMajor.opportunity.department", "opportunityMajor.major", "reviewedBy"})
