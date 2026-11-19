@@ -9,45 +9,56 @@
 <body>
 	<th:block th:replace="~{fragments/layout :: header('applications')}"></th:block>
 
-	<main id="main" class="page">
+	<main id="main" class="page page-roomy">
 		<div class="container">
 			<header class="page-header">
 				<div class="page-heading">
-					<h1>Applications</h1>
+					<div class="page-title-row">
+						<h1>Applications</h1>
+						<!--/* Count beside the heading, e.g. "12 applications". */-->
+						<p class="page-count" th:text="${#lists.size(applications) + (#lists.size(applications) == 1 ? ' application' : ' applications')}">0 applications</p>
+					</div>
 					<p class="page-lead">Student applications for opportunity seats, newest first.</p>
 				</div>
 			</header>
 
 			<p class="notice notice-empty" th:if="${#lists.isEmpty(applications)}">No applications have been submitted yet.</p>
 
-			<!--/* "application" is a reserved Thymeleaf variable, so each row is named studentApplication. */-->
-			<div class="table-scroll" tabindex="0" role="region" aria-label="Applications" th:unless="${#lists.isEmpty(applications)}">
-				<table class="table-wide">
-					<thead>
-						<tr>
-							<th>Student</th>
-							<th>University</th>
-							<th>Opportunity</th>
-							<th>Major</th>
-							<th>Status</th>
-							<th>Applied At</th>
-							<th>Reviewed By</th>
-						</tr>
-					</thead>
-					<tbody>
-						<tr th:each="studentApplication : ${applications}">
-							<td th:text="${studentApplication.user.fullName}"></td>
-							<td th:text="${studentApplication.user.university?.name}"></td>
-							<td class="cell-break" th:text="${studentApplication.opportunityMajor.opportunity.title}"></td>
-							<td th:text="${studentApplication.opportunityMajor.major.name}"></td>
-							<td><span class="badge" th:classappend="${'badge-' + #strings.toLowerCase(studentApplication.status)}" th:text="${studentApplication.status}"></span></td>
-							<td class="cell-nowrap" th:text="${#temporals.format(studentApplication.appliedAt, 'yyyy-MM-dd HH:mm')}"></td>
-							<td th:if="${studentApplication.reviewedBy != null}" th:text="${studentApplication.reviewedBy.fullName}"></td>
-							<td class="cell-muted" th:unless="${studentApplication.reviewedBy != null}">Not reviewed</td>
-						</tr>
-					</tbody>
-				</table>
-			</div>
+			<!--/* "application" is a reserved Thymeleaf variable, so each row is named studentApplication.
+			       Same card layout as applications/my.html, with the student in place of the department. */-->
+			<ul class="card-grid card-grid-2" aria-label="Applications" th:unless="${#lists.isEmpty(applications)}">
+				<li th:each="studentApplication : ${applications}">
+					<article class="entity-card">
+						<div class="entity-card-head">
+							<h2 class="entity-card-title" th:text="${studentApplication.user.fullName}"></h2>
+							<span class="badge" th:classappend="${'badge-' + #strings.toLowerCase(studentApplication.status)}" th:text="${studentApplication.status}"></span>
+						</div>
+						<!--/* A student is not required to name a university, so the line has a spelled-out fallback. */-->
+						<p class="entity-card-subtitle" th:if="${studentApplication.user.university != null}" th:text="${studentApplication.user.university?.name}"></p>
+						<p class="entity-card-text" th:unless="${studentApplication.user.university != null}">No university</p>
+
+						<dl class="detail-list">
+							<div>
+								<dt class="detail-term">Opportunity</dt>
+								<dd class="detail-value" th:text="${studentApplication.opportunityMajor.opportunity.title}"></dd>
+							</div>
+							<div>
+								<dt class="detail-term">Major</dt>
+								<dd class="detail-value" th:text="${studentApplication.opportunityMajor.major.name}"></dd>
+							</div>
+							<div>
+								<dt class="detail-term">Applied at</dt>
+								<dd class="detail-value" th:text="${#temporals.format(studentApplication.appliedAt, 'yyyy-MM-dd HH:mm')}"></dd>
+							</div>
+							<div>
+								<dt class="detail-term">Reviewed by</dt>
+								<dd class="detail-value" th:if="${studentApplication.reviewedBy != null}" th:text="${studentApplication.reviewedBy.fullName}"></dd>
+								<dd class="detail-value detail-value-muted" th:unless="${studentApplication.reviewedBy != null}">Not reviewed</dd>
+							</div>
+						</dl>
+					</article>
+				</li>
+			</ul>
 		</div>
 	</main>
 

@@ -6,6 +6,7 @@ import com.montasaf.Entity.OpportunityMajor;
 import com.montasaf.Entity.User;
 import com.montasaf.Enums.ApplicationStatus;
 import com.montasaf.Enums.OpportunityStatus;
+import com.montasaf.Enums.UserRole;
 import com.montasaf.Exception.ApplicationNotAllowedException;
 import com.montasaf.Repo.ApplicationRepository;
 import com.montasaf.Repo.OpportunityMajorRepository;
@@ -30,6 +31,13 @@ public class ApplyForOpportunityService {
 	public Application apply(Integer opportunityId, String userEmail) {
 		User user = userRepository.findByEmailIgnoreCase(userEmail)
 				.orElseThrow(() -> new IllegalArgumentException("No account exists for " + userEmail + "."));
+
+		/* Only students apply. The role hierarchy in SecurityConfig makes hasRole('USER') true for admins
+		  as well, so the exact role is checked here. */
+		if (user.getRole() != UserRole.USER) {
+			throw new ApplicationNotAllowedException("Only students can apply for opportunities.");
+		}
+
 		Opportunity opportunity = opportunityRepository.findById(opportunityId)
 				.orElseThrow(() -> new IllegalArgumentException("No opportunity exists with id " + opportunityId + "."));
 

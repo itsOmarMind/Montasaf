@@ -1098,6 +1098,45 @@ a:hover {
 	font-size: 0.9375rem;
 }
 
+/* An icon beside a value inside a card, such as the major an opportunity seat belongs to.
+   Unlike .entity-card-meta this is not pinned to the bottom, so several can stack. */
+.entity-card-line {
+	align-items: center;
+	display: flex;
+	font-size: 0.9375rem;
+	gap: var(--space-2);
+	min-width: 0;
+}
+
+.entity-card-line .icon {
+	color: var(--accent-dark);
+	flex: none;
+	height: 1.25rem;
+	width: 1.25rem;
+}
+
+/* A highlighted figure, e.g. "3 seats". margin-top: auto pins it to the bottom of
+   the card, so the figure lines up across a row however long the titles are. */
+.seat-highlight {
+	align-items: baseline;
+	align-self: flex-start;
+	background: var(--accent-tint);
+	border-radius: var(--radius);
+	color: var(--accent-darker);
+	display: flex;
+	font-size: 0.9375rem;
+	font-weight: var(--weight-semibold);
+	gap: var(--space-2);
+	margin-top: auto;
+	padding: var(--space-2) var(--space-4);
+}
+
+.seat-highlight-number {
+	font-size: var(--text-lg);
+	font-weight: var(--weight-bold);
+	line-height: 1;
+}
+
 /* Keeps cards even when descriptions differ in length. */
 .text-clamp-3 {
 	-webkit-box-orient: vertical;
@@ -1130,6 +1169,11 @@ a:hover {
 .detail-value {
 	font-size: 0.9375rem;
 	margin-top: var(--space-1);
+}
+
+/* A stand-in value, such as "Not reviewed" where no reviewer has been recorded. */
+.detail-value-muted {
+	color: var(--text-muted);
 }
 
 /* Small chips, used for the majors an opportunity is open to. */
@@ -1230,6 +1274,19 @@ a:hover {
 	background: var(--accent-tint);
 	border-color: var(--accent-dark);
 	color: var(--accent-dark);
+}
+
+/* For a change that takes something away, such as downgrading an admin to a regular user. */
+.button-danger {
+	background: var(--surface);
+	border-color: var(--error);
+	color: var(--error);
+}
+
+.button-danger:hover {
+	background: var(--error-tint);
+	border-color: var(--error);
+	color: var(--error);
 }
 
 .button-inverse {

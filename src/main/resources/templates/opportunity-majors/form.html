@@ -57,8 +57,9 @@
 					</div>
 
 					<div class="field">
-						<label for="seatsCount">Seats Count</label>
-						<input type="number" th:field="*{seatsCount}" min="1" step="1" required>
+						<label for="seatsCount">Seats count</label>
+						<input type="number" th:field="*{seatsCount}" min="1" step="1" required aria-describedby="seatsCountHint">
+						<p class="hint" id="seatsCountHint">How many students from this major the opportunity can accept.</p>
 						<span class="error" th:if="${#fields.hasErrors('seatsCount')}">Seats count must be a whole number of at least 1.</span>
 					</div>
 

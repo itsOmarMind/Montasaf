@@ -41,10 +41,13 @@
 		<li><a class="nav-link" th:href="@{/majors}" th:classappend="${section == 'majors'} ? 'is-active'" th:aria-current="${section == 'majors'} ? 'true'">Majors</a></li>
 		<li><a class="nav-link" th:href="@{/departments}" th:classappend="${section == 'departments'} ? 'is-active'" th:aria-current="${section == 'departments'} ? 'true'">Departments</a></li>
 		<li sec:authorize="hasRole('SUPER_ADMIN')"><a class="nav-link" th:href="@{/users}" th:classappend="${section == 'users'} ? 'is-active'" th:aria-current="${section == 'users'} ? 'true'">Users</a></li>
+		<li sec:authorize="hasRole('SUPER_ADMIN')"><a class="nav-link" th:href="@{/users/department-admins}" th:classappend="${section == 'department-admins'} ? 'is-active'" th:aria-current="${section == 'department-admins'} ? 'true'">Department admins</a></li>
 		<li><a class="nav-link" th:href="@{/opportunities}" th:classappend="${section == 'opportunities'} ? 'is-active'" th:aria-current="${section == 'opportunities'} ? 'true'">Opportunities</a></li>
 		<li sec:authorize="hasRole('DEPARTMENT_ADMIN')"><a class="nav-link" th:href="@{/opportunity-majors}" th:classappend="${section == 'opportunity-majors'} ? 'is-active'" th:aria-current="${section == 'opportunity-majors'} ? 'true'">Opportunity Majors</a></li>
 		<li sec:authorize="hasRole('DEPARTMENT_ADMIN')"><a class="nav-link" th:href="@{/applications}" th:classappend="${section == 'applications'} ? 'is-active'" th:aria-current="${section == 'applications'} ? 'true'">Applications</a></li>
-		<li><a class="nav-link" th:href="@{/applications/my}" th:classappend="${section == 'my-applications'} ? 'is-active'" th:aria-current="${section == 'my-applications'} ? 'true'">My applications</a></li>
+		<!--/* Only students have applications of their own. The role hierarchy makes hasRole('USER') true for
+		       admins too, so the exact role is checked. */-->
+		<li th:if="${currentUser != null and currentUser.role.name() == 'USER'}"><a class="nav-link" th:href="@{/applications/my}" th:classappend="${section == 'my-applications'} ? 'is-active'" th:aria-current="${section == 'my-applications'} ? 'true'">My applications</a></li>
 	</ul>
 
 	<!--/* Account area, shared by the header and the mobile menu. currentUser comes from CurrentUserAdvice. */-->
@@ -101,7 +104,8 @@
 							<li><a th:href="@{/register}">Register</a></li>
 						</th:block>
 						<th:block sec:authorize="isAuthenticated()">
-							<li><a th:href="@{/applications/my}">My applications</a></li>
+							<!--/* Students only: admins have no applications of their own. */-->
+							<li th:if="${currentUser != null and currentUser.role.name() == 'USER'}"><a th:href="@{/applications/my}">My applications</a></li>
 							<!--/* The link needs an id, so it waits for a loaded account, exactly as the account menu does. */-->
 							<li th:if="${currentUser != null}"><a th:href="@{/users/update/{id}(id=${currentUser.userId})}">Edit profile</a></li>
 						</th:block>

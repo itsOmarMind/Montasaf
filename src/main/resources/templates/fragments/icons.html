@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+	<!--/* Icons for the home page's cards, which name actions and sections rather than
+	       majors or departments. Same style and sizing as icon(name) below; kept as its
+	       own fragment so the major and department icons stay untouched.
+
+	       Usage: ~{fragments/icons :: appIcon('Opportunities')}. */-->
+	<svg th:fragment="appIcon(name)" class="icon" viewBox="0 0 24 24" width="24" height="24"
+			fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+			aria-hidden="true" focusable="false" th:switch="${name}">
+
+		<!--/* Briefcase */-->
+		<th:block th:case="'Opportunities'">
+			<rect x="2" y="7" width="20" height="14" rx="2"/>
+			<path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+			<path d="M2 13h20"/>
+		</th:block>
+
+		<!--/* Document with a check mark */-->
+		<th:block th:case="'Applications'">
+			<path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z"/>
+			<path d="M14 2v5h5"/>
+			<path d="m9 14 2 2 4-4"/>
+		</th:block>
+
+		<!--/* Person */-->
+		<th:block th:case="'Profile'">
+			<circle cx="12" cy="8" r="4"/>
+			<path d="M4 21a8 8 0 0 1 16 0"/>
+		</th:block>
+
+		<!--/* Graduation cap */-->
+		<th:block th:case="'Universities'">
+			<path d="M12 3 2 8l10 5 10-5z"/>
+			<path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/>
+		</th:block>
+
+		<!--/* Open book */-->
+		<th:block th:case="'Majors'">
+			<path d="M12 7c-1.5-1.3-3.6-2-6-2H3v13h3c2.4 0 4.5.7 6 2"/>
+			<path d="M12 7c1.5-1.3 3.6-2 6-2h3v13h-3c-2.4 0-4.5.7-6 2"/>
+			<path d="M12 7v13"/>
+		</th:block>
+
+		<!--/* Office building */-->
+		<th:block th:case="'Departments'">
+			<path d="M2 21h20"/>
+			<path d="M3 21V7l8-4v18"/>
+			<path d="M11 10h8a1 1 0 0 1 1 1v10"/>
+			<path d="M6 8h.01M6 12h.01M6 16h.01M15 14h.01M15 18h.01"/>
+		</th:block>
+
+		<!--/* Briefcase with a plus */-->
+		<th:block th:case="'New opportunity'">
+			<rect x="2" y="7" width="20" height="14" rx="2"/>
+			<path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+			<path d="M12 11v6M9 14h6"/>
+		</th:block>
+
+		<!--/* Link, for the pairing of opportunities with majors */-->
+		<th:block th:case="'Opportunity majors'">
+			<path d="M10.5 13.5a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5"/>
+			<path d="M13.5 10.5a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.5-1.5"/>
+		</th:block>
+
+		<!--/* Document with lines */-->
+		<th:block th:case="'All applications'">
+			<path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z"/>
+			<path d="M14 2v5h5"/>
+			<path d="M9 13h6M9 17h4"/>
+		</th:block>
+
+		<!--/* Two people */-->
+		<th:block th:case="'Users'">
+			<circle cx="9" cy="7" r="4"/>
+			<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+			<path d="M16 3.3a4 4 0 0 1 0 7.4"/>
+			<path d="M22 21v-2a4 4 0 0 0-3-3.9"/>
+		</th:block>
+
+		<!--/* Person with a shield, for the admins of a department */-->
+		<th:block th:case="'Department admins'">
+			<circle cx="9" cy="7" r="4"/>
+			<path d="M2 21v-2a4 4 0 0 1 4-4h5"/>
+			<path d="M18 21s4-2 4-5V13l-4-1.5-4 1.5v3c0 3 4 5 4 5z"/>
+		</th:block>
+
+		<!--/* Graduation cap with a plus */-->
+		<th:block th:case="'New university'">
+			<path d="M12 3 2 8l10 5 10-5z"/>
+			<path d="M6 11v5c0 1.6 2.4 2.9 5.5 3"/>
+			<path d="M19 15v6M16 18h6"/>
+		</th:block>
+
+		<!--/* Book with a plus */-->
+		<th:block th:case="'New major'">
+			<path d="M19 2H7.5A2.5 2.5 0 0 0 5 4.5v15A2.5 2.5 0 0 0 7.5 22H19z"/>
+			<path d="M5 17.5h14"/>
+			<path d="M12 6v6M9 9h6"/>
+		</th:block>
+
+		<!--/* Building with a plus */-->
+		<th:block th:case="'New department'">
+			<path d="M2 21h13"/>
+			<path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v7"/>
+			<path d="M8 7h.01M11 7h.01M8 11h.01M11 11h.01M8 15h.01M11 15h.01"/>
+			<path d="M19 14v7M15.5 17.5h7"/>
+		</th:block>
+
+		<!--/* Default: the first letter, so a card added later still gets a badge. */-->
+		<th:block th:case="*">
+			<text x="12" y="12" fill="currentColor" stroke="none" font-size="15" font-weight="700"
+					text-anchor="middle" dominant-baseline="central"
+					th:text="${#strings.toUpperCase(#strings.substring(name, 0, 1))}">A</text>
+		</th:block>
+	</svg>
+
+	<!--/* Inline icons, one per major or department name, drawn in the Lucide style
+	       (https://lucide.dev, ISC license): 24x24 viewBox, outline only, stroke
+	       width 2, round caps and joins, stroke="currentColor", no fill. The shapes
+	       here are hand-drawn in that style, so nothing is loaded from a CDN and no
+	       image files or icon fonts are needed.
+
+	       Usage: ~{fragments/icons :: icon(${major.name})}. A name with no case of
+	       its own falls through to the default, which draws its first letter, so a
+	       major or department added later still gets a badge. */-->
+	<svg th:fragment="icon(name)" class="icon" viewBox="0 0 24 24" width="24" height="24"
+			fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+			aria-hidden="true" focusable="false" th:switch="${name}">
+
+		<!--/* Plane */-->
+		<th:block th:case="'Aerospace Engineering'">
+			<path d="M10.2 13.8 3 11.5l1-2 4.3.6 3-3-6.6-3.4 1.6-1.6 9 2.2 3.3-3.3a2.1 2.1 0 1 1 3 3l-3.3 3.3 2.2 9-1.6 1.6-3.4-6.6-3 3 .6 4.3-2 1z"/>
+		</th:block>
+
+		<!--/* Building */-->
+		<th:block th:case="'Architectural Engineering'">
+			<rect x="4" y="2" width="16" height="20" rx="2"/>
+			<path d="M9 22v-4h6v4"/>
+			<path d="M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M16 14h.01"/>
+		</th:block>
+
+		<!--/* Sparkles */-->
+		<th:block th:case="'Artificial Intelligence'">
+			<path d="m10 3 1.9 4.6L16.5 9.5l-4.6 1.9L10 16l-1.9-4.6L3.5 9.5l4.6-1.9z"/>
+			<path d="m18 14 .8 2.2L21 17l-2.2.8L18 20l-.8-2.2L15 17l2.2-.8z"/>
+		</th:block>
+
+		<!--/* Heartbeat line */-->
+		<th:block th:case="'Biomedical Engineering'">
+			<path d="M3 12h4l3 8 4-16 3 8h4"/>
+		</th:block>
+
+		<!--/* Flask */-->
+		<th:block th:case="'Chemical Engineering'">
+			<path d="M10 2v6.5L4.6 18A2 2 0 0 0 6.3 21h11.4a2 2 0 0 0 1.7-3L14 8.5V2"/>
+			<path d="M8.5 2h7"/>
+			<path d="M7.5 15h9"/>
+		</th:block>
+
+		<!--/* Arch bridge */-->
+		<th:block th:case="'Civil Engineering'">
+			<path d="M2 9h20"/>
+			<path d="M4 9v11M12 9v11M20 9v11"/>
+			<path d="M4 20v-3a4 4 0 0 1 8 0v3"/>
+			<path d="M12 20v-3a4 4 0 0 1 8 0v3"/>
+		</th:block>
+
+		<!--/* Cloud */-->
+		<th:block th:case="'Cloud Computing'">
+			<path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9z"/>
+		</th:block>
+
+		<!--/* Chip */-->
+		<th:block th:case="'Computer Engineering'">
+			<rect x="4" y="4" width="16" height="16" rx="2"/>
+			<rect x="9" y="9" width="6" height="6" rx="1"/>
+			<path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/>
+		</th:block>
+
+		<!--/* Connected nodes */-->
+		<th:block th:case="'Computer Networks'">
+			<rect x="9" y="2" width="6" height="6" rx="1"/>
+			<rect x="2" y="16" width="6" height="6" rx="1"/>
+			<rect x="16" y="16" width="6" height="6" rx="1"/>
+			<path d="M12 8v4"/>
+			<path d="M5 16v-4h14v4"/>
+		</th:block>
+
+		<!--/* Angle brackets */-->
+		<th:block th:case="'Computer Science'">
+			<path d="m16 18 6-6-6-6"/>
+			<path d="m8 6-6 6 6 6"/>
+		</th:block>
+
+		<!--/* Hard hat */-->
+		<th:block th:case="'Construction Engineering and Management'">
+			<path d="M4 16h16a2 2 0 0 1 2 2v1H2v-1a2 2 0 0 1 2-2z"/>
+			<path d="M6 16v-3a6 6 0 0 1 12 0v3"/>
+			<path d="M10 7.6V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2.6"/>
+		</th:block>
+
+		<!--/* Gauge */-->
+		<th:block th:case="'Control and Instrumentation Engineering'">
+			<path d="M3.5 18a9 9 0 1 1 17 0"/>
+			<path d="m12 18 4.5-6.5"/>
+			<circle cx="12" cy="18" r="1.5"/>
+		</th:block>
+
+		<!--/* Shield */-->
+		<th:block th:case="'Cybersecurity'">
+			<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+		</th:block>
+
+		<!--/* Bar chart */-->
+		<th:block th:case="'Data Science'">
+			<path d="M3 21h18"/>
+			<path d="M7 21v-7M12 21V5M17 21v-10"/>
+		</th:block>
+
+		<!--/* Magnifier */-->
+		<th:block th:case="'Digital Forensics'">
+			<circle cx="11" cy="11" r="7"/>
+			<path d="m20.5 20.5-4.2-4.2"/>
+		</th:block>
+
+		<!--/* Lightning bolt */-->
+		<th:block th:case="'Electrical Engineering'">
+			<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>
+		</th:block>
+
+		<!--/* Broadcast waves */-->
+		<th:block th:case="'Electronics and Communications Engineering'">
+			<path d="M4.9 19.1a10 10 0 0 1 0-14.2"/>
+			<path d="M19.1 4.9a10 10 0 0 1 0 14.2"/>
+			<path d="M7.8 16.2a6 6 0 0 1 0-8.4"/>
+			<path d="M16.2 7.8a6 6 0 0 1 0 8.4"/>
+			<circle cx="12" cy="12" r="2"/>
+		</th:block>
+
+		<!--/* Leaf */-->
+		<th:block th:case="'Environmental Engineering'">
+			<path d="M21 3c0 9-5.8 14-12 14H5C5 9 11 3 21 3z"/>
+			<path d="M5 21c0-4.5 3.2-8.5 8-10.5"/>
+		</th:block>
+
+		<!--/* Game controller */-->
+		<th:block th:case="'Game Development'">
+			<rect x="2" y="6" width="20" height="12" rx="5"/>
+			<path d="M6 12h4M8 10v4"/>
+			<path d="M15.5 13h.01M18 10.5h.01"/>
+		</th:block>
+
+		<!--/* Map pin */-->
+		<th:block th:case="'Geomatics Engineering'">
+			<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/>
+			<circle cx="12" cy="10" r="3"/>
+		</th:block>
+
+		<!--/* Clipboard with a cross */-->
+		<th:block th:case="'Health Informatics'">
+			<rect x="8" y="2" width="8" height="4" rx="1"/>
+			<path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+			<path d="M9 14h6M12 11v6"/>
+		</th:block>
+
+		<!--/* Pointer with a click */-->
+		<th:block th:case="'Human-Computer Interaction'">
+			<path d="m9 9 5.5 12.5L16.5 16l5.5-2z"/>
+			<path d="M7.5 2.5 8.2 5M4.5 4.5 6.3 6.3M2.5 7.5 5 8.2M2.5 14.5 5 13.8M4.5 17.5l1.8-1.8"/>
+		</th:block>
+
+		<!--/* Factory */-->
+		<th:block th:case="'Industrial Engineering'">
+			<path d="M2 20h20"/>
+			<path d="M4 20V10l5.5 3.5V10L15 13.5V5h5v15"/>
+			<path d="M7 20v-3.5"/>
+		</th:block>
+
+		<!--/* Database */-->
+		<th:block th:case="'Information Systems'">
+			<ellipse cx="12" cy="5" rx="8" ry="3"/>
+			<path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/>
+			<path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>
+		</th:block>
+
+		<!--/* Monitor */-->
+		<th:block th:case="'Information Technology'">
+			<rect x="2" y="3" width="20" height="14" rx="2"/>
+			<path d="M8 21h8M12 17v4"/>
+		</th:block>
+
+		<!--/* Wi-Fi */-->
+		<th:block th:case="'Internet of Things'">
+			<path d="M2 8.8a15 15 0 0 1 20 0"/>
+			<path d="M5 12.5a10 10 0 0 1 14 0"/>
+			<path d="M8.5 16.2a5 5 0 0 1 7 0"/>
+			<path d="M12 20h.01"/>
+		</th:block>
+
+		<!--/* Anchor */-->
+		<th:block th:case="'Marine Engineering'">
+			<circle cx="12" cy="5" r="3"/>
+			<path d="M12 22V8"/>
+			<path d="M5 12H2a10 10 0 0 0 20 0h-3"/>
+		</th:block>
+
+		<!--/* Stacked layers */-->
+		<th:block th:case="'Materials Engineering'">
+			<path d="m12 2 9 5-9 5-9-5z"/>
+			<path d="m3 12 9 5 9-5"/>
+			<path d="m3 17 9 5 9-5"/>
+		</th:block>
+
+		<!--/* Gear */-->
+		<th:block th:case="'Mechanical Engineering'">
+			<circle cx="12" cy="12" r="3"/>
+			<path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/>
+			<circle cx="12" cy="12" r="8"/>
+		</th:block>
+
+		<!--/* Wrench */-->
+		<th:block th:case="'Mechatronics Engineering'">
+			<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-8 8l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 8-8z"/>
+		</th:block>
+
+		<!--/* Gem */-->
+		<th:block th:case="'Mining Engineering'">
+			<path d="M6 3h12l4 6-10 12L2 9z"/>
+			<path d="M2 9h20"/>
+			<path d="m10 3-2 6 4 12 4-12-2-6"/>
+		</th:block>
+
+		<!--/* Atom */-->
+		<th:block th:case="'Nuclear Engineering'">
+			<circle cx="12" cy="12" r="1.5"/>
+			<ellipse cx="12" cy="12" rx="10" ry="4.5"/>
+			<ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(60 12 12)"/>
+			<ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(120 12 12)"/>
+		</th:block>
+
+		<!--/* Droplet */-->
+		<th:block th:case="'Petroleum Engineering'">
+			<path d="M12 2.7 6.3 8.4a8 8 0 1 0 11.4 0z"/>
+		</th:block>
+
+		<!--/* Sun */-->
+		<th:block th:case="'Renewable Energy Engineering'">
+			<circle cx="12" cy="12" r="4"/>
+			<path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/>
+		</th:block>
+
+		<!--/* Robot */-->
+		<th:block th:case="'Robotics'">
+			<rect x="3" y="8" width="18" height="12" rx="2"/>
+			<path d="M12 4.5V8"/>
+			<circle cx="12" cy="3" r="1.5"/>
+			<path d="M8.5 13h.01M15.5 13h.01"/>
+			<path d="M9 16.5h6"/>
+		</th:block>
+
+		<!--/* Terminal */-->
+		<th:block th:case="'Software Engineering'">
+			<path d="m4 17 6-5-6-5"/>
+			<path d="M12 19h8"/>
+		</th:block>
+
+		<!--/* Linked blocks */-->
+		<th:block th:case="'Systems Engineering'">
+			<rect x="3" y="3" width="7" height="6" rx="1"/>
+			<rect x="14" y="15" width="7" height="6" rx="1"/>
+			<path d="M6.5 9v5a3 3 0 0 0 3 3H14"/>
+		</th:block>
+
+		<!--/* Default: the first letter, exactly as the cards showed before. */-->
+		<th:block th:case="*">
+			<text x="12" y="12" fill="currentColor" stroke="none" font-size="15" font-weight="700"
+					text-anchor="middle" dominant-baseline="central"
+					th:text="${#strings.toUpperCase(#strings.substring(name, 0, 1))}">A</text>
+		</th:block>
+	</svg>
+</body>
+</html>

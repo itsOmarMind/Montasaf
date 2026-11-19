@@ -17,6 +17,10 @@ public interface UserRepository extends JpaRepository<User, Integer> {
 	@EntityGraph(attributePaths = {"department", "university", "major"})
 	List<User> findByRoleIn(Collection<UserRole> roles);
 
+	// Only the department is loaded: the department admins page shows nothing else from the account.
+	@EntityGraph(attributePaths = {"department"})
+	List<User> findByRoleOrderByFullNameAsc(UserRole role);
+
 	Optional<User> findByEmailIgnoreCase(String email);
 
 	boolean existsByEmailIgnoreCase(String email);

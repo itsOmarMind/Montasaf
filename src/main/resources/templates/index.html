@@ -29,7 +29,9 @@
 					<p class="hero-welcome">Welcome back, <span th:text="${currentUser != null} ? ${currentUser.fullName} : ${#authentication.name}">Student</span></p>
 					<div class="actions">
 						<a class="button button-primary" th:href="@{/opportunities}">Browse opportunities</a>
-						<a class="button button-secondary" th:href="@{/applications/my}">My applications</a>
+						<!--/* "My applications" is for students only; admins are sent to the review list instead, so the row is never left with a single button. */-->
+						<a class="button button-secondary" th:if="${currentUser != null and currentUser.role.name() == 'USER'}" th:href="@{/applications/my}">My applications</a>
+						<a class="button button-secondary" th:if="${currentUser != null and currentUser.role.name() != 'USER'}" th:href="@{/applications}">Review applications</a>
 					</div>
 				</th:block>
 			</div>
@@ -65,7 +67,8 @@
 			<section class="section-group" aria-labelledby="group-actions" sec:authorize="isAuthenticated()">
 				<div class="section-group-header">
 					<h2 id="group-actions">Get started</h2>
-					<p>Find an internship and follow your applications.</p>
+					<p th:if="${currentUser != null and currentUser.role.name() == 'USER'}">Find an internship and follow your applications.</p>
+						<p th:unless="${currentUser != null and currentUser.role.name() == 'USER'}">Browse the internships on the platform and keep your account up to date.</p>
 				</div>
 				<ul class="card-grid">
 					<li>
@@ -80,7 +83,8 @@
 							</div>
 						</article>
 					</li>
-					<li>
+					<!--/* Students only: admins have no applications of their own. */-->
+					<li th:if="${currentUser != null and currentUser.role.name() == 'USER'}">
 						<article class="entity-card">
 							<p class="entity-card-badge">
 								<svg th:replace="~{fragments/icons :: appIcon('Applications')}"></svg>
@@ -207,6 +211,18 @@
 							<p class="entity-card-text">Everyone with an account: users, department admins, and super admins.</p>
 							<div class="entity-card-footer">
 								<a class="button button-secondary button-small" th:href="@{/users}">View users</a>
+							</div>
+						</article>
+					</li>
+					<li sec:authorize="hasRole('SUPER_ADMIN')">
+						<article class="entity-card entity-card-sm">
+							<p class="entity-card-badge">
+								<svg th:replace="~{fragments/icons :: appIcon('Department admins')}"></svg>
+							</p>
+							<h3 class="entity-card-title">Department admins</h3>
+							<p class="entity-card-text">Promote a department admin to super admin, or downgrade one to a regular user.</p>
+							<div class="entity-card-footer">
+								<a class="button button-secondary button-small" th:href="@{/users/department-admins}">Manage department admins</a>
 							</div>
 						</article>
 					</li>

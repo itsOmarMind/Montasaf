@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Department admins | Montasaf</title>
+	<link rel="stylesheet" th:href="@{/css/app.css(v=20261114)}">
+</head>
+<body>
+	<th:block th:replace="~{fragments/layout :: header('department-admins')}"></th:block>
+
+	<main id="main" class="page page-roomy">
+		<div class="container">
+			<header class="page-header">
+				<div class="page-heading">
+					<div class="page-title-row">
+						<h1>Department admins</h1>
+						<!--/* Count beside the heading, e.g. "3 department admins". */-->
+						<p class="page-count" th:text="${#lists.size(departmentAdmins) + (#lists.size(departmentAdmins) == 1 ? ' department admin' : ' department admins')}">0 department admins</p>
+					</div>
+					<p class="page-lead">The admins who publish opportunities for their department. You can promote one to super admin or downgrade one to a regular user.</p>
+				</div>
+			</header>
+
+			<p class="notice notice-success" th:if="${successMessage}" th:text="${successMessage}"></p>
+			<p class="notice notice-error" th:if="${errorMessage}" th:text="${errorMessage}"></p>
+
+			<p class="notice notice-empty" th:if="${#lists.isEmpty(departmentAdmins)}">There are no department admins yet.</p>
+
+			<ul class="card-grid" aria-label="Department admins" th:unless="${#lists.isEmpty(departmentAdmins)}">
+				<li th:each="admin : ${departmentAdmins}">
+					<article class="entity-card">
+						<div class="entity-card-head">
+							<h2 class="entity-card-title" th:text="${admin.fullName}"></h2>
+							<span class="badge badge-department" th:text="${admin.role}"></span>
+						</div>
+
+						<p class="entity-card-text cell-break" th:text="${admin.email}"></p>
+
+						<!--/* An icon for this department, or its first letter when it has none yet. */-->
+						<p class="entity-card-line" th:if="${admin.department != null}">
+							<svg th:replace="~{fragments/icons :: icon(${admin.department.name})}"></svg>
+							<span th:text="${admin.department.name}"></span>
+						</p>
+						<p class="entity-card-text" th:if="${admin.department == null}">No department</p>
+
+						<p class="hint">Promoting gives full access to the whole platform. Downgrading removes their department and their admin access. Opportunities they published and applications they reviewed stay as they are.</p>
+
+						<!--/* Each change is its own POST form, so th:action adds the CSRF token.
+						       The footer is pinned to the bottom, so buttons line up across a row. */-->
+						<div class="entity-card-footer">
+							<form th:action="@{/users/department-admins/{id}/promote(id=${admin.userId})}" method="post">
+								<button class="button button-primary button-small" type="submit"
+										title="Gives full access to the whole platform and removes their department.">Promote to super admin</button>
+							</form>
+							<form th:action="@{/users/department-admins/{id}/demote(id=${admin.userId})}" method="post">
+								<button class="button button-danger button-small" type="submit"
+										title="Removes their department and their admin access.">Downgrade to user</button>
+							</form>
+						</div>
+					</article>
+				</li>
+			</ul>
+		</div>
+	</main>
+
+	<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
