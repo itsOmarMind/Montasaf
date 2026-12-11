@@ -26,10 +26,8 @@ public class InsertUserService {
 	private final MajorRepository majorRepository;
 	private final PasswordEncoder passwordEncoder;
 
-	// Every new user is a USER (a student) with no department. Admin roles are never granted here.
 	@Transactional
 	public User registerUser(RegisterForm form) {
-		// Emails are stored in lowercase because login looks them up in lowercase.
 		String email = form.getEmail().strip().toLowerCase(Locale.ROOT);
 		if (userRepository.existsByEmailIgnoreCase(email)) {
 			throw new EmailAlreadyInUseException("Email is already in use!");

@@ -26,7 +26,6 @@ public class DemoteToUserService {
 		}
 
 		user.setRole(UserRole.USER);
-		// A regular user administers no department.
 		user.setDepartment(null);
 
 		return userRepository.save(user);
